@@ -1,0 +1,137 @@
+# Arma redes/semana/<fecha>/ (se publica en sitioya.vercel.app/redes/semana/<fecha>/):
+# los archivos de cada día + dia.json + dia.md (captions) + index.html con botones de descarga.
+# También escribe redes/semana/programados.json, que el bot de WhatsApp manda solo cada mañana.
+# Uso: python3 tools/armar_semana.py
+import html
+import json
+import os
+import shutil
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SALIDA = os.path.join(RAIZ, 'redes', 'semana')
+WEB = 'https://sitioya.vercel.app/redes/semana'
+HT = '#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa'
+HTG = HT + ' #Giveaway'
+
+P, V, E = 'redes/posts', 'redes/videos', 'redes/ejemplo-heladeria'
+
+DIAS = [
+    ('2026-11-30', 'Lunes 30 de noviembre', 'Post "3 cosas que pierde tu negocio sin página"', [
+        ('post', f'{P}/10-tres-cosas-que-pierde-tu-negocio.png', '01-post-tres-cosas-que-pierde-tu-negocio.png',
+         '3 cosas que pierde tu negocio sin página: clientes que te buscan, tiempo contestando lo mismo y pedidos '
+         'cuando estás ocupado. Guárdalo para cuando lo necesites\n\n' + HT),
+        ('post', f'{P}/11-pagina-y-no-solo-instagram.png', '02-post-pagina-y-no-solo-instagram.png',
+         'Instagram para que te conozcan y tu página para que te compren: tus productos ordenados, tus precios y tu '
+         'horario a la vista y todo siempre en el mismo lugar. ¿Tu negocio ya tiene página o solo redes? Cuéntanos '
+         'en los comentarios\n\n' + HT),
+        ('story', f'{P}/giveaway-story-1080x1920.png', '03-story-giveaway.png',
+         'Story para recordar el giveaway. Ponle el sticker de link o comparte el post del giveaway encima. '
+         'Texto opcional: "Todavía estás a tiempo: participa hasta el jueves 3 de diciembre"'),
+    ]),
+    ('2026-12-01', 'Martes 1 de diciembre', 'Video antes/después', [
+        ('reel', f'{V}/antes-despues.mp4', '01-reel-antes-despues.mp4',
+         '¿Sigues vendiendo solo por DM? Con tu página, tus precios, tu horario y cómo llegar ya están a la vista, '
+         'y te escriben directo para pedir. Escríbenos por WhatsApp al 6919-7559\n\n' + HT),
+        ('portada', f'{V}/antes-despues.jpg', '02-portada-reel-antes-despues.jpg',
+         'Portada del reel antes/después (se elige al subir el reel).'),
+        ('post', f'{P}/6-antes-y-despues.png', '03-post-antes-y-despues.png',
+         'Antes: te buscan y no te encuentran. Después: tu página con tus precios, tu horario y tu link para '
+         'compartir. ¿Quieres pasar al después? Escríbenos por WhatsApp al 6919-7559\n\n' + HT),
+    ]),
+    ('2026-12-02', 'Miércoles 2 de diciembre', 'Post ejemplo de la semana + story encuesta', [
+        ('carrusel', f'{E}/heladeria-1-portada.png', '01-carrusel-1-portada.png',
+         'Carrusel, slide 1 de 4. El caption va una sola vez (está en la slide 4).'),
+        ('carrusel', f'{E}/heladeria-2-sabores.png', '02-carrusel-2-sabores.png', 'Carrusel, slide 2 de 4.'),
+        ('carrusel', f'{E}/heladeria-3-pedidos.png', '03-carrusel-3-pedidos.png', 'Carrusel, slide 3 de 4.'),
+        ('carrusel', f'{E}/heladeria-4-cierre.png', '04-carrusel-4-cierre.png',
+         'Ejemplo de la semana: Heladería. Así podría quedar la página de tu negocio, con tu menú, tus precios y '
+         'un botón para pedir por WhatsApp. Compártelo con alguien que tenga negocio\n\n' + HT),
+        ('story', f'{E}/story-encuesta.png', '05-story-encuesta.png',
+         'Story. En el recuadro grande va el sticker de encuesta "¿Tu negocio tiene página web?" con Sí / No. '
+         'En el recuadro chico de abajo va el sticker de mención @sitioya.pty.'),
+    ]),
+    ('2026-12-03', 'Jueves 3 de diciembre', 'Video "cómo funciona" + último día del giveaway', [
+        ('reel', f'{V}/como-funciona.mp4', '01-reel-como-funciona.mp4',
+         'Tu página web en 3 pasos: 1. Escríbenos 2. Te armamos un ejemplo de tu página 3. Lista en pocos días y '
+         'compartes tu link. Escríbenos por WhatsApp al 6919-7559\n\n' + HT),
+        ('portada', f'{V}/como-funciona.jpg', '02-portada-reel-como-funciona.jpg',
+         'Portada del reel cómo funciona (se elige al subir el reel).'),
+        ('post', f'{P}/2-como-funciona.png', '03-post-como-funciona.png',
+         '¿Cómo funciona? 1. Escríbenos 2. Te armamos un ejemplo de tu página 3. Lista en pocos días y compartes '
+         'tu link. Escríbenos por WhatsApp al 6919-7559 y empezamos\n\n' + HT),
+        ('story', f'{P}/giveaway-ultimo-dia-story-1080x1920.png', '04-story-ultimo-dia-giveaway.png',
+         'Story: ÚLTIMO DÍA del giveaway. En el recuadro punteado pon el sticker de link al post del giveaway '
+         '(o compártelo encima). Texto para la story o para un post corto: "Hoy es el último día para participar '
+         'en el giveaway: sigue a @sitioya.pty, dale like al post y etiqueta a 2 amigos que tengan negocio. '
+         'Mañana viernes 4 de diciembre anunciamos al ganador"\n\n' + HTG),
+    ]),
+    ('2026-12-04', 'Viernes 4 de diciembre', 'Anuncio del ganador del giveaway', [
+        ('post', f'{P}/giveaway-ganador-1080x1350.png', '01-post-ganador-giveaway.png',
+         '¡Tenemos ganador del giveaway! Felicidades [ganador], te ganaste tu página web Básica gratis. Te '
+         'escribimos por mensaje para empezar.\n\nGracias a todos los que participaron. Si quieres la página de tu '
+         'negocio, escríbenos por WhatsApp al 6919-7559.\n\nMarco Eisenman y Camille Shabetay\n\n' + HTG),
+        ('story', f'{P}/giveaway-ganador-story-1080x1920.png', '02-story-ganador-giveaway.png',
+         'Story del ganador. En el recuadro punteado va el sticker de mención de [ganador]. Súbela antes de '
+         'Shabat, junto con el post.'),
+    ]),
+]
+
+
+def main():
+    os.makedirs(SALIDA, exist_ok=True)
+    programados = []
+    for fecha, titulo, plan, piezas in DIAS:
+        carpeta = os.path.join(SALIDA, fecha)
+        if os.path.isdir(carpeta):
+            shutil.rmtree(carpeta)
+        os.makedirs(carpeta)
+        lista = []
+        for tipo, origen, nombre, caption in piezas:
+            shutil.copy2(os.path.join(RAIZ, origen), os.path.join(carpeta, nombre))
+            lista.append({'tipo': tipo, 'archivo': nombre, 'url': f'{WEB}/{fecha}/{nombre}', 'caption': caption})
+        dia = {'fecha': fecha, 'titulo': titulo, 'plan': plan, 'link': f'{WEB}/{fecha}/', 'piezas': lista}
+        with open(os.path.join(carpeta, 'dia.json'), 'w', encoding='utf-8') as f:
+            json.dump(dia, f, ensure_ascii=False, indent=2)
+        md = [f'# {titulo} · {plan}', '', f'Link: {WEB}/{fecha}/', '']
+        for p in lista:
+            md += [f'## {p["archivo"]} ({p["tipo"]})', p['url'], '', p['caption'], '']
+        with open(os.path.join(carpeta, 'dia.md'), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(md))
+        tarjetas = []
+        for p in lista:
+            vista = (f'<video src="{p["archivo"]}" controls preload="metadata" playsinline></video>'
+                     if p['archivo'].endswith('.mp4') else f'<img src="{p["archivo"]}" alt="" loading="lazy">')
+            tarjetas.append(
+                f'<figure>{vista}<figcaption><b>{html.escape(p["archivo"])}</b>'
+                f'<p>{html.escape(p["caption"]).replace(chr(10), "<br>")}</p>'
+                f'<a class="b" href="{p["archivo"]}" download>Descargar</a></figcaption></figure>')
+        pagina = (
+            '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" '
+            'content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+            f'<title>{html.escape(titulo)} · SitioYa</title><link rel="icon" href="/favicon.svg"><style>'
+            'body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#FFF6EC;color:#1B2A4A}'
+            'main{max-width:1100px;margin:0 auto;padding:32px 16px}h1{margin:0 0 6px}.s{color:#5B6680;margin:0 0 28px}'
+            '.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}'
+            'figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(27,42,74,.08)}'
+            'img,video{width:100%;display:block}figcaption{padding:16px 18px 20px}'
+            'figcaption p{color:#5B6680;margin:8px 0 14px;line-height:1.4}'
+            '.b{display:inline-block;background:#FF6B5B;color:#1B2A4A;font-weight:800;padding:10px 18px;'
+            'border-radius:99px;text-decoration:none}</style></head><body><main>'
+            f'<h1>{html.escape(titulo)}</h1><p class="s">{html.escape(plan)}. Toca Descargar en cada pieza; el '
+            'texto de abajo es el caption para copiar.</p><div class="g">' + ''.join(tarjetas) +
+            '</div></main></body></html>')
+        with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(pagina)
+        programados.append({
+            'id': f'sitioya-semana-{fecha}', 'quien': 'sitioya_grupo', 'fecha': fecha, 'desde': '08:00', 'hasta': '09:00',
+            'texto': f'Cam, lo de hoy ({titulo.split(" ")[0].lower()}): {plan}. Te van las piezas con su caption '
+                     f'para copiar. Todo para descargar: {WEB}/{fecha}/',
+            'piezas': [{'url': p['url'], 'caption': p['caption']} for p in lista if p['tipo'] != 'portada'],
+        })
+        print(fecha, len(lista), 'piezas')
+    with open(os.path.join(SALIDA, 'programados.json'), 'w', encoding='utf-8') as f:
+        json.dump(programados, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == '__main__':
+    main()

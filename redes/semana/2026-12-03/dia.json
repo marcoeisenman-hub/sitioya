@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-03",
+  "titulo": "Jueves 3 de diciembre",
+  "plan": "Video \"cómo funciona\" + último día del giveaway",
+  "link": "https://sitioya.vercel.app/redes/semana/2026-12-03/",
+  "piezas": [
+    {
+      "tipo": "reel",
+      "archivo": "01-reel-como-funciona.mp4",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-03/01-reel-como-funciona.mp4",
+      "caption": "Tu página web en 3 pasos: 1. Escríbenos 2. Te armamos un ejemplo de tu página 3. Lista en pocos días y compartes tu link. Escríbenos por WhatsApp al 6919-7559\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "portada",
+      "archivo": "02-portada-reel-como-funciona.jpg",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-03/02-portada-reel-como-funciona.jpg",
+      "caption": "Portada del reel cómo funciona (se elige al subir el reel)."
+    },
+    {
+      "tipo": "post",
+      "archivo": "03-post-como-funciona.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-03/03-post-como-funciona.png",
+      "caption": "¿Cómo funciona? 1. Escríbenos 2. Te armamos un ejemplo de tu página 3. Lista en pocos días y compartes tu link. Escríbenos por WhatsApp al 6919-7559 y empezamos\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "story",
+      "archivo": "04-story-ultimo-dia-giveaway.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-03/04-story-ultimo-dia-giveaway.png",
+      "caption": "Story: ÚLTIMO DÍA del giveaway. En el recuadro punteado pon el sticker de link al post del giveaway (o compártelo encima). Texto para la story o para un post corto: \"Hoy es el último día para participar en el giveaway: sigue a @sitioya.pty, dale like al post y etiqueta a 2 amigos que tengan negocio. Mañana viernes 4 de diciembre anunciamos al ganador\"\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa #Giveaway"
+    }
+  ]
+}

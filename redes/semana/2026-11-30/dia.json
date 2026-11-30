@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-11-30",
+  "titulo": "Lunes 30 de noviembre",
+  "plan": "Post \"3 cosas que pierde tu negocio sin página\"",
+  "link": "https://sitioya.vercel.app/redes/semana/2026-11-30/",
+  "piezas": [
+    {
+      "tipo": "post",
+      "archivo": "01-post-tres-cosas-que-pierde-tu-negocio.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-11-30/01-post-tres-cosas-que-pierde-tu-negocio.png",
+      "caption": "3 cosas que pierde tu negocio sin página: clientes que te buscan, tiempo contestando lo mismo y pedidos cuando estás ocupado. Guárdalo para cuando lo necesites\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "post",
+      "archivo": "02-post-pagina-y-no-solo-instagram.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-11-30/02-post-pagina-y-no-solo-instagram.png",
+      "caption": "Instagram para que te conozcan y tu página para que te compren: tus productos ordenados, tus precios y tu horario a la vista y todo siempre en el mismo lugar. ¿Tu negocio ya tiene página o solo redes? Cuéntanos en los comentarios\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "story",
+      "archivo": "03-story-giveaway.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-11-30/03-story-giveaway.png",
+      "caption": "Story para recordar el giveaway. Ponle el sticker de link o comparte el post del giveaway encima. Texto opcional: \"Todavía estás a tiempo: participa hasta el jueves 3 de diciembre\""
+    }
+  ]
+}
