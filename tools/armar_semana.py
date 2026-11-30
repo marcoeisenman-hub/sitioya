@@ -131,6 +131,23 @@ def main():
         print(fecha, len(lista), 'piezas')
     with open(os.path.join(SALIDA, 'programados.json'), 'w', encoding='utf-8') as f:
         json.dump(programados, f, ensure_ascii=False, indent=2)
+    # Índice de la semana: un solo link con los 5 días
+    filas = ''.join(
+        f'<a class="d" href="{fecha}/"><b>{html.escape(titulo)}</b><span>{html.escape(plan)} · '
+        f'{len(piezas)} piezas</span></a>' for fecha, titulo, plan, piezas in DIAS)
+    indice = (
+        '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" '
+        'content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+        '<title>Contenido de la semana · SitioYa</title><link rel="icon" href="/favicon.svg"><style>'
+        'body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#FFF6EC;color:#1B2A4A}'
+        'main{max-width:700px;margin:0 auto;padding:32px 16px}h1{margin:0 0 6px}.s{color:#5B6680;margin:0 0 24px}'
+        '.d{display:block;background:#fff;border-radius:18px;padding:16px 20px;margin:0 0 14px;color:inherit;'
+        'text-decoration:none;box-shadow:0 10px 30px rgba(27,42,74,.08)}.d span{display:block;color:#5B6680;'
+        'margin-top:4px}</style></head><body><main><h1>Contenido de la semana</h1><p class="s">Toca el día: '
+        'adentro están las piezas para descargar y el caption de cada una para copiar.</p>' + filas +
+        '</main></body></html>')
+    with open(os.path.join(SALIDA, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(indice)
 
 
 if __name__ == '__main__':
