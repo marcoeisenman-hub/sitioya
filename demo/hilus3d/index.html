@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hilus3D · Creaciones 3D en Panamá</title>
+<meta name="description" content="Creaciones en impresión 3D para el día a día: juegos, hogar y regalos personalizados. Panamá. Pedidos por DM o WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314132B'/%3E%3Cpath d='M18 44V20h6v9h16v-9h6v24h-6v-9H24v9z' fill='%23FFB84D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3FF;--ink:#14132B;--soft:#5E5B7A;--card:#FFFFFF;--line:#E4DEF7;--a:#FF5E8A;--b:#FFB84D;--c:#3CC8B4;--d:#6C5CE7;--fil:#FF5E8A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.5}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.02}
+.demo{background:var(--ink);color:#C9C5E6;font-size:13px;text-align:center;padding:8px 16px}
+.demo a{color:var(--b);font-weight:700}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;transition:transform .15s ease,background .2s}
+.btn:active{transform:scale(.97)}
+.p{background:var(--ink);color:#fff}.p:hover{background:#2A2850}
+.g{background:#fff;color:var(--ink);border:2px solid var(--ink)}.g:hover{background:var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(246,243,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk";font-weight:700;font-size:24px}
+.logo i{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;place-items:center;font-style:normal;color:var(--b);font-size:20px}
+.logo span b{color:var(--a)}
+nav .links{display:flex;gap:22px;font-weight:700;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft)}nav .links a:hover{color:var(--ink)}
+@media(max-width:760px){nav .links{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:70px}
+.kick{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--d)}
+.hero h1{font-size:clamp(46px,7.6vw,96px);font-weight:700;margin:18px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.l{font-size:19px;color:var(--soft);max-width:520px}
+.bio{margin-top:18px;font-family:"Space Grotesk";font-weight:700;font-size:15px;color:var(--ink);opacity:.75}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.tags span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+/* impresora */
+.printer{position:relative;aspect-ratio:1/1.02;max-width:500px;width:100%;justify-self:center;background:var(--ink);border-radius:36px;padding:26px;box-shadow:0 40px 80px -30px rgba(20,19,43,.55);overflow:hidden}
+.printer:before{content:"";position:absolute;inset:16px;border:2px solid rgba(255,255,255,.08);border-radius:26px;pointer-events:none}
+.rail{position:absolute;left:34px;right:34px;top:64px;height:10px;border-radius:9px;background:#2D2B52}
+.head{position:absolute;top:44px;left:40%;width:66px;height:52px;border-radius:12px;background:#3A3870;animation:head 2.6s ease-in-out infinite alternate}
+.head:after{content:"";position:absolute;left:50%;bottom:-16px;width:14px;height:16px;transform:translateX(-50%);background:var(--b);clip-path:polygon(0 0,100% 0,60% 100%,40% 100%)}
+@keyframes head{from{left:16%}to{left:66%}}
+.obj{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:56%;display:flex;flex-direction:column-reverse;align-items:center}
+.obj i{display:block;height:13px;border-radius:7px;margin-top:2px;opacity:0;animation:lay 9s infinite}
+@keyframes lay{0%{opacity:0;transform:scaleX(.4)}6%,86%{opacity:1;transform:scaleX(1)}100%{opacity:0}}
+.bed{position:absolute;left:30px;right:30px;bottom:52px;height:20px;border-radius:8px;background:#2D2B52}
+.screen{position:absolute;left:30px;bottom:14px;color:#9C98C7;font:600 12px/1 "Space Grotesk";letter-spacing:.08em;text-transform:uppercase}
+.screen b{color:var(--c)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:34px}.printer{max-width:420px}}
+/* secciones */
+section{padding:84px 0}
+.h2{font-size:clamp(36px,5.6vw,60px);font-weight:700;margin-bottom:12px}
+.lead{font-size:18px;color:var(--soft);max-width:600px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media(max-width:860px){.cats{grid-template-columns:1fr}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;transition:transform .2s ease,box-shadow .2s ease}
+.cat:hover{transform:translateY(-4px);box-shadow:0 24px 50px -26px rgba(20,19,43,.35)}
+.cat .art{height:170px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px}
+.cat h3{font-size:28px;margin-bottom:6px}.cat p{color:var(--soft)}
+.cat .ask{display:inline-block;margin-top:14px;font-weight:800;text-decoration:none;color:var(--d)}
+.cat .ask:hover{text-decoration:underline}
+/* personalizador */
+.pers{background:var(--ink);color:#fff;border-radius:40px;padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.pers{grid-template-columns:1fr}}
+.pers .lead{color:#C9C5E6}
+.pers label{display:block;font-weight:800;font-size:14px;margin:22px 0 8px;color:#C9C5E6}
+.pers input{width:100%;min-height:54px;border-radius:16px;border:2px solid #3A3870;background:#1E1D3D;color:#fff;font:inherit;font-size:18px;padding:0 18px}
+.pers input:focus{outline:none;border-color:var(--b)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}
+.sw button[aria-pressed="true"]{border-color:#fff;transform:scale(1.1)}
+.prev{display:grid;place-items:center;min-height:300px;background:radial-gradient(circle at 50% 40%,#2D2B52,#14132B 70%);border-radius:28px;overflow:hidden;perspective:900px}
+.tag3d{position:relative;transform:rotateX(18deg) rotateY(-16deg);animation:sp 7s ease-in-out infinite alternate}
+@keyframes sp{to{transform:rotateX(10deg) rotateY(16deg)}}
+.tag3d .plate{display:flex;align-items:center;gap:14px;padding:22px 30px 22px 22px;border-radius:24px;background:var(--fil);box-shadow:0 1px 0 rgba(0,0,0,.15),0 2px 0 rgba(0,0,0,.15),0 3px 0 rgba(0,0,0,.15),0 4px 0 rgba(0,0,0,.15),0 5px 0 rgba(0,0,0,.15),0 6px 0 rgba(0,0,0,.18),0 30px 40px -10px rgba(0,0,0,.6);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 4px)}
+.tag3d .hole{width:22px;height:22px;border-radius:50%;background:#14132B;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.tag3d .nm{font:700 clamp(30px,6vw,46px)/1 "Space Grotesk";color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2),0 2px 0 rgba(0,0,0,.2),0 3px 0 rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.25);max-width:12ch;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nota{font-size:13px;color:#9C98C7;margin-top:14px}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--b);font:700 22px "Space Grotesk";margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:6px}.step p{color:var(--soft)}
+/* contacto */
+.cta{text-align:center;background:linear-gradient(135deg,#FFE3EC,#FFF1D9 50%,#DDF6F1);border-radius:40px;padding:clamp(34px,6vw,70px) 20px}
+.cta .ctas{justify-content:center}
+.cta small{display:block;margin-top:16px;color:var(--soft)}
+footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;box-shadow:0 18px 34px -12px rgba(20,19,43,.55)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.obj i{opacity:1}}
+</style>
+</head>
+<body>
+<div class="demo">Página de muestra hecha por <a href="https://sitioya.vercel.app" target="_blank" rel="noopener">SitioYa</a> para Hilus3D · dibujos de ejemplo: aquí van sus fotos</div>
+<nav><div class="w"><a class="logo" href="#"><i>H</i><span>Hilus<b>3D</b></span></a><div class="links"><a href="#creaciones">Creaciones</a><a href="#personaliza">Personaliza</a><a href="#pedir">Cómo pedir</a></div><a class="btn p" style="min-height:44px;padding:0 18px;font-size:14px" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">Pedir por DM</a></div></nav>
+
+<header class="w hero">
+  <div>
+    <span class="kick">Impresión 3D · Panamá</span>
+    <h1>Creaciones 3D para tu <em>día a día</em></h1>
+    <p class="l">Juegos, cosas para el hogar y regalos personalizados, impresos en 3D capa por capa. Cuéntanos tu idea y la hacemos realidad.</p>
+    <p class="bio">“3D creations for everyday life”</p>
+    <div class="ctas"><a class="btn p" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">Escríbenos por Instagram</a><a class="btn g" href="#personaliza">Arma tu regalo</a></div>
+    <div class="tags"><span>Juegos</span><span>Hogar</span><span>Regalos personalizados</span></div>
+  </div>
+  <div class="printer" aria-hidden="true">
+    <div class="rail"></div><div class="head"></div>
+    <div class="obj" id="obj"></div>
+    <div class="bed"></div>
+    <div class="screen">Imprimiendo <b id="pct">0%</b></div>
+  </div>
+</header>
+
+<section id="creaciones"><div class="w">
+  <h2 class="h2 rv">Lo que hacemos</h2>
+  <p class="lead rv">Cada pieza se imprime a pedido. Pregúntanos por colores, tamaños y precio.</p>
+  <div class="cats">
+    <article class="cat rv">
+      <div class="art" style="background:#FFE3EC"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true"><rect x="22" y="22" width="86" height="86" rx="20" fill="#FF5E8A"/><rect x="22" y="22" width="86" height="80" rx="20" fill="#FF7FA3"/><g fill="#fff"><circle cx="45" cy="45" r="8"/><circle cx="65" cy="62" r="8"/><circle cx="85" cy="79" r="8"/></g></svg></div>
+      <h3>Juegos</h3><p>Piezas, dados y juegos para pasarla bien en casa o regalar.</p>
+      <a class="ask" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">Preguntar por juegos →</a>
+    </article>
+    <article class="cat rv">
+      <div class="art" style="background:#DDF6F1"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true"><path d="M65 18c14 10 18 26 0 44-18-18-14-34 0-44z" fill="#3CC8B4"/><path d="M65 62c18-14 34-10 40 4-14 10-30 10-40-4zM65 62c-18-14-34-10-40 4 14 10 30 10 40-4z" fill="#2FAE9C"/><path d="M36 70h58l-8 42H44z" fill="#14132B"/><g stroke="#3A3870" stroke-width="2"><path d="M40 82h50M42 94h46M44 104h42"/></g></svg></div>
+      <h3>Hogar</h3><p>Detalles útiles y decorativos para tu casa, hechos a la medida.</p>
+      <a class="ask" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">Preguntar por hogar →</a>
+    </article>
+    <article class="cat rv">
+      <div class="art" style="background:#FFF1D9"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true"><rect x="26" y="52" width="78" height="56" rx="10" fill="#FFB84D"/><rect x="20" y="40" width="90" height="20" rx="8" fill="#FF9F1C"/><rect x="58" y="40" width="14" height="68" fill="#6C5CE7"/><path d="M65 40c-8-16-28-16-24-4 3 8 24 4 24 4zM65 40c8-16 28-16 24-4-3 8-24 4-24 4z" fill="#6C5CE7"/></svg></div>
+      <h3>Regalos personalizados</h3><p>Con nombre, iniciales o el diseño que quieras, para cumpleaños y fechas especiales.</p>
+      <a class="ask" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">Pedir un regalo →</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="personaliza" style="padding-top:0"><div class="w">
+  <div class="pers rv">
+    <div>
+      <h2 class="h2">Mira tu regalo antes de pedirlo</h2>
+      <p class="lead">Escribe un nombre y elige el color del filamento. Así tus clientes ven una idea de su pieza y te la piden por DM.</p>
+      <label for="nom">Nombre</label>
+      <input id="nom" maxlength="14" value="Sofía" autocomplete="off">
+      <label>Color</label>
+      <div class="sw" id="sw">
+        <button type="button" style="background:#FF5E8A" data-c="#FF5E8A" aria-label="Rosado" aria-pressed="true"></button>
+        <button type="button" style="background:#FFB84D" data-c="#FFB84D" aria-label="Amarillo" aria-pressed="false"></button>
+        <button type="button" style="background:#3CC8B4" data-c="#3CC8B4" aria-label="Verde agua" aria-pressed="false"></button>
+        <button type="button" style="background:#6C5CE7" data-c="#6C5CE7" aria-label="Morado" aria-pressed="false"></button>
+        <button type="button" style="background:#2B2B2B" data-c="#2B2B2B" aria-label="Negro" aria-pressed="false"></button>
+      </div>
+      <div class="ctas"><a class="btn" style="background:var(--b);color:var(--ink)" id="pedir" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">Pedir este diseño</a></div>
+      <p class="nota">Vista de ejemplo. El diseño final se coordina por mensaje.</p>
+    </div>
+    <div class="prev" aria-live="polite"><div class="tag3d"><div class="plate"><span class="hole"></span><span class="nm" id="nm">Sofía</span></div></div></div>
+  </div>
+</div></section>
+
+<section id="pedir" style="padding-top:0"><div class="w">
+  <h2 class="h2 rv">Cómo pedir</h2>
+  <div class="steps">
+    <div class="step rv"><h3>Escríbenos</h3><p>Por DM en Instagram o por WhatsApp, con tu idea o una foto de referencia.</p></div>
+    <div class="step rv"><h3>Elige los detalles</h3><p>Color, tamaño y si lleva nombre o iniciales.</p></div>
+    <div class="step rv"><h3>Lo imprimimos</h3><p>Te contamos el precio y cuándo está listo, y coordinamos la entrega.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="cta rv">
+    <h2 class="h2">¿Tienes una idea?</h2>
+    <p class="lead" style="margin:0 auto">Pedidos por DM o WhatsApp. Estamos en Panamá.</p>
+    <div class="ctas"><a class="btn p" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener">DM en Instagram</a><a class="btn g" href="https://www.instagram.com/hilus3d/" target="_blank" rel="noopener">Ver @hilus3d</a></div>
+    <small>En la página real, aquí va también el botón de WhatsApp con su número.</small>
+  </div>
+</div></section>
+
+<footer>Hilus3D · Panamá · <a href="https://www.instagram.com/hilus3d/" target="_blank" rel="noopener">@hilus3d</a><br>Muestra hecha por SitioYa · Marco Eisenman y Camille Shabetay</footer>
+<a class="btn p fab" href="https://ig.me/m/hilus3d" target="_blank" rel="noopener" aria-label="Pedir por Instagram">Pedir</a>
+
+<script>
+(function(){
+  // capas de la impresora
+  var obj=document.getElementById('obj'),pct=document.getElementById('pct');
+  var cols=['#FF5E8A','#FF5E8A','#FF7FA3','#FFB84D','#FFB84D','#FFC870','#3CC8B4','#3CC8B4','#6C5CE7','#6C5CE7','#8577F0','#FF5E8A'];
+  var widths=[100,96,92,88,82,76,70,62,54,46,36,26],N=cols.length;
+  for(var i=0;i<N;i++){var l=document.createElement('i');l.style.width=widths[i]+'%';l.style.background=cols[i];l.style.animationDelay=(i*0.55)+'s';obj.appendChild(l);}
+  var t0=Date.now();
+  setInterval(function(){var s=((Date.now()-t0)/1000)%9;pct.textContent=Math.min(100,Math.round(s/(N*0.55+0.5)*100))+'%';},200);
+  // personalizador
+  var nom=document.getElementById('nom'),nm=document.getElementById('nm'),pedir=document.getElementById('pedir'),color='Rosado';
+  function act(){var v=nom.value.trim()||'Tu nombre';nm.textContent=v;}
+  nom.addEventListener('input',act);
+  document.getElementById('sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    document.documentElement.style.setProperty('--fil',b.dataset.c);color=b.getAttribute('aria-label');});
+  // aparecer al bajar
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('on');});
+})();
+</script>
+</body>
+</html>
