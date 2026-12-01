@@ -9,8 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23F7C6D9'/%3E%3Cpath d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23C9A24B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js"</script>
 <style>
-:root{--bg:#FFF6F9;--ink:#3B1F2B;--soft:#7D5C68;--rosa:#F7C6D9;--rosa2:#E88AAE;--fucsia:#D6457F;--oro:#C9A24B;--oro2:#E9D08E;--line:#F1D9E3;--card:#fff}
+:root{--bg:#FFF6F9;--ink:#3B1F2B;--soft:#7D5C68;--rosa:#F7C6D9;--rosa2:#E88AAE;--fucsia:#B8326A;--orot:#7F611B;--oro:#C9A24B;--oro2:#E9D08E;--line:#F1D9E3;--card:#fff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
@@ -21,7 +22,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.02;letter-
 .demo a{color:var(--oro2);font-weight:800}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;transition:transform .15s ease,box-shadow .2s ease,background .2s}
 .btn:active{transform:scale(.97)}
-.p{background:var(--fucsia);color:#fff;box-shadow:0 14px 30px -14px rgba(214,69,127,.8)}.p:hover{background:#C23670}
+.p{background:var(--fucsia);color:#fff;box-shadow:0 14px 30px -14px rgba(214,69,127,.8)}.p:hover{background:#9E2A5B}
 .g{background:#fff;color:var(--ink);border:2px solid var(--oro)}.g:hover{background:#FFF9EC}
 .btn:focus-visible,.tab:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 /* nav */
@@ -62,7 +63,7 @@ section{padding:84px 0}
 /* catálogo */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
 .tab{min-height:44px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:15px;color:var(--soft);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.grid{gap:12px}}
@@ -72,7 +73,7 @@ section{padding:84px 0}
 .item .img{aspect-ratio:1;display:grid;place-items:center;color:rgba(59,31,43,.45);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;position:relative}
 .item .img:after{content:"Foto";position:absolute;bottom:10px;left:12px;font-size:10px}
 .item .tx{padding:14px 16px 18px}
-.item .cat{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.item .cat{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orot)}
 .item h3{font-size:24px;margin:2px 0 8px}
 .item a{font-weight:800;font-size:14px;color:var(--fucsia);text-decoration:none}
 .item a:hover{text-decoration:underline}
@@ -101,8 +102,8 @@ section{padding:84px 0}
 .cta small{display:block;margin-top:16px;color:var(--soft)}
 footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -137,12 +138,12 @@ footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
 <section id="catalogo" style="padding-top:0"><div class="w">
   <h2 class="h2 rv">Catálogo</h2>
   <p class="lead rv">Elige una categoría y pregunta por DM lo que te guste: disponibilidad, colores y precio.</p>
-  <div class="tabs" role="tablist" aria-label="Categorías">
-    <button class="tab" role="tab" aria-selected="true" data-f="todo">Todo</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="sale">Sale</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="new">New</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="patch">Patch it up</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="girls">Girls</button>
+  <div class="tabs" role="group" aria-label="Filtrar por categoría">
+    <button class="tab" type="button" aria-pressed="true" data-f="todo">Todo</button>
+    <button class="tab" type="button" aria-pressed="false" data-f="sale">Sale</button>
+    <button class="tab" type="button" aria-pressed="false" data-f="new">New</button>
+    <button class="tab" type="button" aria-pressed="false" data-f="patch">Patch it up</button>
+    <button class="tab" type="button" aria-pressed="false" data-f="girls">Girls</button>
   </div>
   <div class="grid" id="grid">
     <article class="item" data-c="sale"><div class="img" style="background:#FBD3E2">Producto</div><div class="tx"><div class="cat">Sale</div><h3>Pantuflas</h3><a href="https://ig.me/m/glitzpanama" target="_blank" rel="noopener">Preguntar por DM →</a></div></article>
@@ -201,7 +202,7 @@ footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
 (function(){
   var tabs=document.querySelectorAll('.tab'),items=document.querySelectorAll('.item');
   function filtrar(f){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.f===f?'true':'false');});
+    tabs.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.f===f?'true':'false');});
     items.forEach(function(it){it.hidden=!(f==='todo'||it.dataset.c===f);});
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){filtrar(t.dataset.f);});});
