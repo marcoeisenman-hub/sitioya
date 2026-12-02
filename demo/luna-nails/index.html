@@ -37,7 +37,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--oro);outline-offset:3
 .top nav{display:flex;gap:22px;font-size:15px}
 .top nav a{text-decoration:none;color:var(--suave)}.top nav a:hover{color:var(--tinta)}
 .top .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:760px){.top nav{display:none}}
+@media(max-width:760px){.top nav{gap:14px;font-size:14px}.top nav a:not([href="#trabajos"]){display:none}}
 
 /* inicio */
 .inicio{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding-top:48px;padding-bottom:56px}
@@ -91,8 +91,8 @@ footer{border-top:1px solid var(--linea);padding:28px 0 96px;color:var(--suave);
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 footer b{color:var(--tinta);font-weight:600}
 
-.flotante{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.flotante:hover{background:#1ebe5b}
+.flotante{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#128C4A;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.flotante:hover{background:#0f7a40}
 </style>
 </head>
 <body>
@@ -166,7 +166,7 @@ footer b{color:var(--tinta);font-weight:600}
     <li><b>Llego a tu casa</b> a la hora que quedamos.</li>
   </ol>
   <div class="reservar-box">
-    <p>El botón abre WhatsApp con un mensaje ya escrito. Solo lo mandas.</p>
+    <p>El botón abre WhatsApp con un mensaje ya escrito. Lo revisas y lo mandas.</p>
     <a class="btn btn-ws" id="enviar" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg><span id="enviar-txt">Probar mensaje en WhatsApp</span></a>
     <p class="muestra" id="muestra">Muestra: aquí va el número de Luna. Por ahora el botón abre WhatsApp para que elijas a quién mandarlo.</p>
   </div>
