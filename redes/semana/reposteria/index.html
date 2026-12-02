@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miga &amp; Malva · Repostería por encargo (página de ejemplo)</title>
+<meta name="description" content="Página de ejemplo de una repostería hecha por SitioYa: menú, precios de muestra, horario, galería y pedidos por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A1F3D">
+<meta property="og:title" content="Miga &amp; Malva · Página de ejemplo de una repostería">
+<meta property="og:description" content="Ejemplo de la semana de SitioYa: menú, precios de muestra, horario, galería y pedidos por WhatsApp.">
+<meta property="og:image" content="https://sitioya.vercel.app/redes/semana/2026-12-02/01-post-ejemplo-reposteria.png">
+<meta property="og:url" content="https://sitioya.vercel.app/redes/semana/reposteria/">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#FFF8F1;--crema2:#FBEDE3;--ciruela:#3A1F3D;--ciruela2:#5B3560;--malva:#C9A3D9;--malva-claro:#EEDDF3;
+  --rosa:#F4B9C4;--pistacho:#BFD8A6;--caramelo:#B5652B;--texto:#3A1F3D;--suave:#6E5470;
+  --r:22px;--sombra:0 18px 40px -18px rgba(58,31,61,.35);
+  --display:'Fraunces',Georgia,serif;--cuerpo:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--crema);color:var(--texto);font:16px/1.65 var(--cuerpo);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.w{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.salto{position:absolute;left:-9999px;top:8px;background:var(--ciruela);color:#fff;padding:10px 16px;border-radius:10px;z-index:100}
+.salto:focus{left:12px}
+:focus-visible{outline:3px solid var(--caramelo);outline-offset:3px;border-radius:8px}
+section{scroll-margin-top:90px}
+
+/* Aviso de ejemplo */
+.aviso{background:var(--ciruela);color:#FBEFFF;font-size:13.5px;text-align:center;padding:9px 16px}
+.aviso b{color:var(--rosa)}
+
+/* Barra */
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,241,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(58,31,61,.08)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em}
+.logo i{font-style:italic;font-weight:500;color:var(--ciruela2)}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav a{text-decoration:none;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--caramelo);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--ciruela);color:#fff;font:600 15px var(--cuerpo);text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s}
+.btn:hover::before{transform:translateX(100%)}
+.btn.claro{background:transparent;color:var(--ciruela);box-shadow:inset 0 0 0 2px var(--ciruela)}
+.btn.chico{min-height:42px;padding:0 18px;font-size:14px}
+.btn svg{width:19px;height:19px}
+
+/* Portada */
+.portada{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(60px,8vw,110px);overflow:hidden}
+.portada .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;background:var(--malva-claro);color:var(--ciruela2);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.etiqueta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--caramelo)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,6.6vw,88px);line-height:1;letter-spacing:-.03em;margin:20px 0 22px}
+h1 em{font-weight:500;color:var(--ciruela2)}
+.portada p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--suave);max-width:33em;margin:0 0 30px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.datos{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:14px;color:var(--suave)}
+.datos b{display:block;font-family:var(--display);font-size:22px;color:var(--texto)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+.blob.a{width:520px;height:520px;background:var(--malva-claro);right:-140px;top:-120px}
+.blob.b{width:260px;height:260px;background:#E5F0DA;left:-90px;bottom:-60px}
+
+/* Pastel ilustrado */
+.escena{position:relative;aspect-ratio:1;max-width:470px;margin:0 auto;width:100%}
+.plato{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0 55%,var(--crema2) 56% 100%);box-shadow:var(--sombra)}
+.pastel{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:62%}
+.piso{height:clamp(42px,6vw,64px);border-radius:16px 16px 12px 12px;margin:0 auto;position:relative}
+.piso.p3{width:58%;background:var(--rosa)}
+.piso.p2{width:78%;background:var(--malva)}
+.piso.p1{width:100%;background:var(--ciruela2)}
+.piso::after{content:"";position:absolute;left:6%;right:6%;top:-1px;height:14px;background:radial-gradient(circle at 10px 0,#fff 9px,transparent 10px) 0 0/22px 14px repeat-x;opacity:.95}
+.piso.p1::after{background:radial-gradient(circle at 10px 0,var(--rosa) 9px,transparent 10px) 0 0/22px 14px repeat-x}
+.fresa{position:absolute;left:calc(50% - 17px);top:-34px;width:34px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#E0525F}
+.fresa::before{content:"";position:absolute;left:9px;top:-7px;width:16px;height:9px;background:#6FA05A;border-radius:50% 50% 0 0}
+.chispa{position:absolute;width:12px;height:12px;border-radius:3px}
+.chispa:nth-child(1){left:12%;top:20%;background:var(--pistacho)}
+.chispa:nth-child(2){right:14%;top:16%;background:var(--rosa);border-radius:50%}
+.chispa:nth-child(3){right:8%;top:52%;background:var(--caramelo)}
+.chispa:nth-child(4){left:6%;top:58%;background:var(--malva);border-radius:50%}
+.chispa:nth-child(5){left:30%;top:8%;background:var(--caramelo);border-radius:50%}
+.sello{position:absolute;right:2%;bottom:6%;width:118px;height:118px;border-radius:50%;background:var(--ciruela);color:#fff;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:600;line-height:1.25;padding:14px}
+.sello b{display:block;font-family:var(--display);font-size:22px;color:var(--rosa)}
+
+/* Cinta */
+.cinta{background:var(--ciruela);color:#FBEFFF;overflow:hidden;padding:16px 0;font-family:var(--display);font-size:clamp(20px,2.4vw,28px);font-style:italic}
+.cinta .pista{display:flex;width:max-content;gap:40px;white-space:nowrap}
+.cinta span::after{content:"✦";font-style:normal;color:var(--rosa);margin-left:40px}
+
+/* Secciones */
+.sec{padding:clamp(70px,9vw,120px) 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.6vw,58px);letter-spacing:-.02em;line-height:1.02;margin:12px 0 0}
+h2 em{font-weight:500;color:var(--ciruela2)}
+.pre{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--caramelo)}
+.nota{display:inline-flex;align-items:center;gap:8px;background:#FFF0D9;border:1px dashed var(--caramelo);color:#7A3E12;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:600}
+
+/* Menú */
+.filtros{display:none;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.js .filtros{display:flex}
+.filtros button{font:600 14px var(--cuerpo);padding:10px 18px;border-radius:999px;border:1.5px solid rgba(58,31,61,.2);background:#fff;color:var(--texto);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.filtros button[aria-pressed="true"]{background:var(--ciruela);color:#fff;border-color:var(--ciruela)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.plato-m{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 2px 0 rgba(58,31,61,.06);border:1px solid rgba(58,31,61,.07);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.plato-m:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+.plato-m[hidden]{display:none}
+.foto{aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px}
+.foto svg{width:46%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.plato-m:hover .foto svg{transform:scale(1.08) rotate(-3deg)}
+.foto small{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);color:var(--suave);font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px}
+.f1{background:linear-gradient(135deg,#F7D6DD,#EEDDF3)}.f2{background:linear-gradient(135deg,#E5F0DA,#FFF0D9)}
+.f3{background:linear-gradient(135deg,#FFE3C7,#F7D6DD)}.f4{background:linear-gradient(135deg,#EEDDF3,#DDE8F5)}
+.plato-m h3{font-family:var(--display);font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
+.plato-m p{margin:4px 0 14px;color:var(--suave);font-size:14.5px;flex:1}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.precio{font-weight:700;font-size:19px}
+.precio small{display:block;font-size:11px;font-weight:600;color:var(--caramelo);letter-spacing:.04em;text-transform:uppercase}
+.pedir{font:600 14px var(--cuerpo);padding:9px 14px;border-radius:999px;background:var(--malva-claro);color:var(--ciruela);text-decoration:none;transition:background .25s,color .25s}
+.pedir:hover{background:var(--ciruela);color:#fff}
+
+/* Cómo pedir */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:p}
+.paso{background:var(--crema2);border-radius:var(--r);padding:28px;position:relative}
+.paso::before{counter-increment:p;content:counter(p);font-family:var(--display);font-size:64px;line-height:1;color:var(--malva);display:block;margin-bottom:8px}
+.paso h3{margin:0 0 6px;font-size:19px}.paso p{margin:0;color:var(--suave)}
+
+/* Galería */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
+.gal figure{margin:0;border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--ciruela2);font-size:13px;font-weight:600;position:relative;overflow:hidden;border:2px dashed rgba(91,53,96,.25)}
+.gal figure svg{width:44px;height:44px;margin:0 auto 6px;opacity:.75}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(4){grid-row:span 2}
+.gal figure:nth-child(6){grid-column:span 2}
+.gal figure::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-100%)}
+
+/* Horario */
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);background:var(--ciruela);color:#FBEFFF;border-radius:30px;padding:clamp(28px,5vw,60px);position:relative;overflow:hidden}
+.panel h2{color:#fff}.panel h2 em{color:var(--rosa)}
+.panel .pre{color:var(--rosa)}
+.horas{list-style:none;padding:0;margin:22px 0 0}
+.horas li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.14);border-radius:10px;transition:background .3s}
+.horas li.hoy{background:rgba(255,255,255,.1)}
+.horas li.hoy span::after{content:"Hoy";margin-left:8px;font-size:11px;font-weight:700;background:var(--rosa);color:var(--ciruela);padding:2px 8px;border-radius:999px;vertical-align:2px}
+.panel p{color:#E9D9EC}
+form{display:grid;gap:12px;margin-top:20px}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:#F6EAF8}
+input,select,textarea{font:16px var(--cuerpo);min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid transparent;background:#FFF8F1;color:var(--texto);width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rosa);box-shadow:0 0 0 3px rgba(244,185,196,.45)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel .btn{background:var(--rosa);color:var(--ciruela);width:100%}
+
+/* Pie */
+footer{padding:50px 0 110px;color:var(--suave);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(58,31,61,.12);padding-top:28px}
+footer a{font-weight:600}
+
+/* Botón flotante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 18px;border-radius:999px;background:#1F7A45;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.wa svg{width:24px;height:24px}
+
+/* Animaciones (solo con JS y sin movimiento reducido) */
+@media (prefers-reduced-motion:no-preference){
+  .js .ver{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .ver.in{opacity:1;transform:none}
+  .js .ver:focus-within{opacity:1;transform:none}
+  .piso{animation:caer .9s cubic-bezier(.3,1.4,.5,1) both}
+  .piso.p1{animation-delay:.15s}.piso.p2{animation-delay:.4s}.piso.p3{animation-delay:.65s}
+  .fresa{animation:caer .9s .95s cubic-bezier(.3,1.4,.5,1) both,latido 2.6s 2s ease-in-out infinite}
+  .chispa{animation:flotar 5s ease-in-out infinite}
+  .chispa:nth-child(2){animation-delay:-1s}.chispa:nth-child(3){animation-delay:-2s}.chispa:nth-child(4){animation-delay:-3s}.chispa:nth-child(5){animation-delay:-4s}
+  .sello{animation:girar 18s linear infinite}
+  .sello>*{animation:girar 18s linear infinite reverse}
+  .cinta .pista{animation:cinta 30s linear infinite}
+  .gal figure::after{animation:brillo 3.6s ease-in-out infinite}
+  .gal figure:nth-child(2n)::after{animation-delay:1.2s}.gal figure:nth-child(3n)::after{animation-delay:2.2s}
+  .wa{animation:entrar .6s 1.2s both}
+  .wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,122,69,.5);animation:pulso 2.4s 2s infinite}
+}
+@keyframes caer{from{opacity:0;transform:translateY(-60px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes latido{50%{transform:scale(1.08)}}
+@keyframes flotar{50%{transform:translateY(-14px) rotate(25deg)}}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@keyframes brillo{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes entrar{from{opacity:0;transform:translateY(30px)}}
+@keyframes pulso{70%{box-shadow:0 0 0 16px rgba(31,122,69,0)}100%{box-shadow:0 0 0 0 rgba(31,122,69,0)}}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .portada .w{grid-template-columns:1fr}
+  .escena{max-width:380px}
+  .pasos{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+  .gal figure:nth-child(6){grid-column:auto}
+  .panel{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  header .btn{display:none}
+  .dos{grid-template-columns:1fr}
+  .wa span{display:none}.wa{padding:0 16px}
+  .menu{grid-template-columns:1fr 1fr;gap:12px}
+  .plato-m{padding:10px;border-radius:18px}
+  .foto{border-radius:12px;margin-bottom:10px}
+  .foto small{font-size:10px;left:6px;bottom:6px;padding:3px 7px}
+  .plato-m h3{font-size:17px;line-height:1.15}
+  .plato-m p{font-size:13px;line-height:1.45;margin:4px 0 10px}
+  .pie{flex-direction:column;align-items:stretch;gap:8px}
+  .pedir{text-align:center}
+  .gal{grid-auto-rows:120px;gap:10px}
+}
+</style>
+</head>
+<body>
+<a class="salto" href="#menu">Saltar al menú</a>
+<div class="aviso" role="note"><b>Página de ejemplo hecha por SitioYa.</b> Negocio, precios y horario de muestra. Los botones de WhatsApp te llevan a SitioYa.</div>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#inicio" aria-label="Miga y Malva, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3A1F3D"/><path d="M11 25h18v4a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="#C9A3D9"/><path d="M13 19h14v6H13z" fill="#F4B9C4"/><circle cx="20" cy="14" r="3.2" fill="#E0525F"/></svg>
+      <span>Miga <i>&amp;</i> Malva</span>
+    </a>
+    <nav aria-label="Principal"><ul><li><a href="#menu">Menú</a></li><li><a href="#como">Cómo pedir</a></li><li><a href="#galeria">Galería</a></li><li><a href="#horario">Horario</a></li></ul></nav>
+    <a class="btn chico" href="#encargo">Encargar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div>
+    <div class="w">
+      <div>
+        <span class="etiqueta">Repostería por encargo</span>
+        <h1>Pasteles que hacen <em>la fiesta</em> más dulce</h1>
+        <p class="lead">Pasteles, cupcakes y galletas hechos a mano para cumpleaños, bautizos y cualquier antojo. Eliges sabor y diseño, y te lo tenemos listo para retirar o con delivery.</p>
+        <div class="acciones">
+          <a class="btn" href="#encargo">Arma tu pedido</a>
+          <a class="btn claro" href="#menu">Ver el menú</a>
+        </div>
+        <div class="datos" aria-label="Datos de ejemplo">
+          <div><b>48 h</b>de anticipación</div>
+          <div><b>4</b>categorías</div>
+          <div><b>Delivery</b>en la ciudad</div>
+        </div>
+      </div>
+      <div class="escena" aria-hidden="true">
+        <div class="plato"></div>
+        <i class="chispa"></i><i class="chispa"></i><i class="chispa"></i><i class="chispa"></i><i class="chispa"></i>
+        <div class="pastel">
+          <div class="piso p3"><span class="fresa"></span></div>
+          <div class="piso p2"></div>
+          <div class="piso p1"></div>
+        </div>
+        <div class="sello"><div><b>Hecho</b>a mano<br>cada día</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div class="pista">
+    <span>Pasteles de cumpleaños</span><span>Cupcakes decorados</span><span>Galletas con tu tema</span><span>Postres en vaso</span><span>Mesas de dulces</span>
+    <span>Pasteles de cumpleaños</span><span>Cupcakes decorados</span><span>Galletas con tu tema</span><span>Postres en vaso</span><span>Mesas de dulces</span>
+  </div></div>
+
+  <section class="sec" id="menu">
+    <div class="w">
+      <div class="cab ver">
+        <div><span class="pre">Menú</span><h2>Lo más <em>pedido</em></h2></div>
+        <span class="nota">Precios de muestra, no son reales</span>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar el menú">
+        <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+        <button type="button" data-f="pasteles" aria-pressed="false">Pasteles</button>
+        <button type="button" data-f="cupcakes" aria-pressed="false">Cupcakes</button>
+        <button type="button" data-f="galletas" aria-pressed="false">Galletas</button>
+        <button type="button" data-f="vasos" aria-pressed="false">Postres en vaso</button>
+      </div>
+      <div class="menu">
+        <article class="plato-m ver" data-c="pasteles">
+          <div class="foto f1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="34" width="44" height="18" rx="4" fill="#5B3560"/><rect x="16" y="20" width="32" height="15" rx="4" fill="#C9A3D9"/><circle cx="32" cy="15" r="4" fill="#E0525F"/></svg><small>Tu foto aquí</small></div>
+          <h3>Pastel de vainilla y fresa</h3><p>Bizcocho esponjoso, crema de vainilla y fresas frescas. 10 a 12 porciones.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Pastel de vainilla y fresa">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="pasteles">
+          <div class="foto f3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="30" width="44" height="22" rx="4" fill="#7A3E12"/><path d="M10 34c6 6 10-2 15 3s9-3 14 2 10-3 15 1v-6H10z" fill="#B5652B"/><rect x="20" y="18" width="24" height="13" rx="3" fill="#B5652B"/></svg><small>Tu foto aquí</small></div>
+          <h3>Pastel de chocolate</h3><p>Triple chocolate con ganache y virutas. Ideal para cumpleaños.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Pastel de chocolate">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="pasteles">
+          <div class="foto f2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="32" width="44" height="20" rx="4" fill="#F4B9C4"/><rect x="10" y="38" width="44" height="4" fill="#fff"/><rect x="18" y="20" width="28" height="13" rx="3" fill="#fff" stroke="#F4B9C4" stroke-width="2"/></svg><small>Tu foto aquí</small></div>
+          <h3>Tres leches</h3><p>El clásico de siempre, húmedo y con merengue tostado.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Tres leches">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="cupcakes">
+          <div class="foto f4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 34h28l-4 20H22z" fill="#5B3560"/><path d="M16 34c0-10 7-16 16-16s16 6 16 16z" fill="#F4B9C4"/><circle cx="32" cy="15" r="3.5" fill="#E0525F"/></svg><small>Tu foto aquí</small></div>
+          <h3>Cupcakes decorados x12</h3><p>Decorados con el tema y los colores de tu fiesta.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Cupcakes decorados x12">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="cupcakes">
+          <div class="foto f1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 34h28l-4 20H22z" fill="#B5652B"/><path d="M16 34c0-10 7-16 16-16s16 6 16 16z" fill="#C9A3D9"/><circle cx="26" cy="26" r="2" fill="#fff"/><circle cx="36" cy="24" r="2" fill="#fff"/></svg><small>Tu foto aquí</small></div>
+          <h3>Mini cupcakes x24</h3><p>Surtidos de vainilla, chocolate y red velvet. Para picar.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Mini cupcakes x24">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="galletas">
+          <div class="foto f3"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="18" fill="#E3B07A"/><circle cx="26" cy="29" r="3" fill="#7A3E12"/><circle cx="37" cy="33" r="3" fill="#7A3E12"/><circle cx="29" cy="41" r="3" fill="#7A3E12"/></svg><small>Tu foto aquí</small></div>
+          <h3>Galletas con chispas x12</h3><p>Crujientes por fuera y suaves por dentro.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Galletas con chispas x12">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="galletas">
+          <div class="foto f2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#F4B9C4" stroke="#fff" stroke-width="2"/></svg><small>Tu foto aquí</small></div>
+          <h3>Galletas decoradas x12</h3><p>Con glaseado y la forma o el nombre que quieras.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Galletas decoradas x12">Pedir</a></div>
+        </article>
+        <article class="plato-m ver" data-c="vasos">
+          <div class="foto f4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 18h24l-3 36H23z" fill="#fff" stroke="#5B3560" stroke-width="2"/><path d="M21 28h22l-1 8H22z" fill="#C9A3D9"/><path d="M22 36h20l-1 8H23z" fill="#F4B9C4"/><circle cx="32" cy="15" r="3.5" fill="#E0525F"/></svg><small>Tu foto aquí</small></div>
+          <h3>Postre en vaso x6</h3><p>Capas de crema, galleta y fruta. Perfecto para regalar.</p>
+          <div class="pie"><span class="precio"><small>Muestra</small>$00.00</span><a class="pedir" href="#encargo" data-pedido="Postre en vaso x6">Pedir</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como" style="padding-top:0">
+    <div class="w">
+      <div class="cab ver"><div><span class="pre">Cómo pedir</span><h2>Tu pedido en <em>3 pasos</em></h2></div></div>
+      <div class="pasos">
+        <div class="paso ver"><h3>Elige</h3><p>Escoge del menú o cuéntanos tu idea: sabor, tamaño y tema.</p></div>
+        <div class="paso ver"><h3>Escríbenos</h3><p>Llena el formulario y te llega el pedido listo por WhatsApp.</p></div>
+        <div class="paso ver"><h3>Disfruta</h3><p>Lo retiras o te lo llevamos el día y la hora que digas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="galeria" style="padding-top:0">
+    <div class="w">
+      <div class="cab ver"><div><span class="pre">Galería</span><h2>Algunas <em>creaciones</em></h2></div><span class="nota">Aquí van las fotos de tus productos</span></div>
+      <div class="gal ver">
+        <figure class="f1"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto de pastel de cumpleaños</figcaption></figure>
+        <figure class="f2"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto de cupcakes</figcaption></figure>
+        <figure class="f3"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto de galletas</figcaption></figure>
+        <figure class="f4"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto de mesa de dulces</figcaption></figure>
+        <figure class="f2"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto de postres en vaso</figcaption></figure>
+        <figure class="f1"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto de tu cocina o tu equipo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="horario" style="padding-top:0">
+    <div class="w">
+      <div class="panel ver">
+        <div>
+          <span class="pre">Horario y retiro</span>
+          <h2>Pasa por tu <em>pedido</em></h2>
+          <p>Dirección de ejemplo, Ciudad de Panamá. Delivery a toda la ciudad con costo según la zona.</p>
+          <ul class="horas" id="horas">
+            <li data-d="1"><span>Lunes</span><b>Cerrado</b></li>
+            <li data-d="2"><span>Martes a viernes</span><b>9:00 am – 6:00 pm</b></li>
+            <li data-d="6"><span>Sábado</span><b>9:00 am – 2:00 pm</b></li>
+            <li data-d="0"><span>Domingo</span><b>Solo entregas</b></li>
+          </ul>
+        </div>
+        <div id="encargo">
+          <span class="pre">Encargo</span>
+          <h2>Arma tu <em>pedido</em></h2>
+          <form id="form">
+            <label>Nombre<input name="Nombre" autocomplete="name" required></label>
+            <div class="dos">
+              <label>Producto<select name="Producto" id="producto">
+                <option>Pastel de vainilla y fresa</option><option>Pastel de chocolate</option><option>Tres leches</option>
+                <option>Cupcakes decorados x12</option><option>Mini cupcakes x24</option><option>Galletas con chispas x12</option>
+                <option>Galletas decoradas x12</option><option>Postre en vaso x6</option><option>Otra idea</option>
+              </select></label>
+              <label>Fecha<input type="date" name="Fecha"></label>
+            </div>
+            <label>Tu idea<textarea name="Idea" placeholder="Ej.: tema de flores, que diga Feliz cumple"></textarea></label>
+            <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <span>Miga &amp; Malva es un negocio de ejemplo. Nombre, precios, horario y dirección son de muestra.</span>
+    <span>¿Quieres una página así? <a href="https://sitioya.vercel.app/">Hecha por SitioYa</a></span>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/50769197559?text=Hola%20SitioYa%2C%20vi%20la%20reposter%C3%ADa%20de%20ejemplo%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a SitioYa">
+  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l2-6A11 11 0 1 1 11 25z"/><path d="M12 11c0 5 4 9 9 9l1.5-2.5-3-1.5-1.5 1.5c-1.5-.5-3-2-3.5-3.5l1.5-1.5-1.5-3z"/></svg>
+  <span>Pedir por WhatsApp</span>
+</a>
+
+<script>
+document.documentElement.classList.add("js");
+(function () {
+  var NUMERO = "50769197559"; // WhatsApp de SitioYa (en una página real va el del negocio)
+  var wa = function (t) { return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(t); };
+
+  // Filtros del menú
+  var botones = document.querySelectorAll(".filtros button");
+  var platos = document.querySelectorAll(".plato-m");
+  botones.forEach(function (b) {
+    b.addEventListener("click", function () {
+      botones.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      platos.forEach(function (p) { p.hidden = !(b.dataset.f === "todo" || p.dataset.c === b.dataset.f); if (!p.hidden) p.classList.add("in"); });
+    });
+  });
+
+  // "Pedir" elige el producto en el formulario
+  var sel = document.getElementById("producto");
+  document.querySelectorAll("[data-pedido]").forEach(function (a) {
+    a.addEventListener("click", function () { sel.value = a.dataset.pedido; });
+  });
+
+  // Formulario: arma el mensaje y abre WhatsApp
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var l = ["Hola SitioYa, probé el pedido de la repostería de ejemplo y quiero una página así:"];
+    this.querySelectorAll("input,select,textarea").forEach(function (el) { if (el.value) l.push(el.name + ": " + el.value); });
+    window.open(wa(l.join("\n")), "_blank", "noopener");
+  });
+
+  // Marca el día de hoy en el horario
+  var d = new Date().getDay();
+  var dia = d === 1 ? 1 : (d >= 2 && d <= 5) ? 2 : d;
+  var li = document.querySelector('#horas li[data-d="' + dia + '"]');
+  if (li) li.classList.add("hoy");
+
+  // Aparecer al hacer scroll
+  var vers = document.querySelectorAll(".ver");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    vers.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 0.08 + "s"; io.observe(el); });
+  } else {
+    vers.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

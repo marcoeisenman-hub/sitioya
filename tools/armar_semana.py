@@ -14,6 +14,7 @@ HT = '#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa'
 HTG = HT + ' #Giveaway'
 
 P, V, E = 'redes/posts', 'redes/videos', 'redes/ejemplo-heladeria'
+R = 'redes/ejemplo-reposteria'
 
 DIAS = [
     ('2026-11-30', 'Lunes 30 de noviembre', 'Post "3 cosas que pierde tu negocio sin página"', [
@@ -38,15 +39,13 @@ DIAS = [
          'Antes: te buscan y no te encuentran. Después: tu página con tus precios, tu horario y tu link para '
          'compartir. ¿Quieres pasar al después? Escríbenos por WhatsApp al 6919-7559\n\n' + HT),
     ]),
-    ('2026-12-02', 'Miércoles 2 de diciembre', 'Post ejemplo de la semana + story encuesta', [
-        ('carrusel', f'{E}/heladeria-1-portada.png', '01-carrusel-1-portada.png',
-         'Carrusel, slide 1 de 4. El caption va una sola vez (está en la slide 4).'),
-        ('carrusel', f'{E}/heladeria-2-sabores.png', '02-carrusel-2-sabores.png', 'Carrusel, slide 2 de 4.'),
-        ('carrusel', f'{E}/heladeria-3-pedidos.png', '03-carrusel-3-pedidos.png', 'Carrusel, slide 3 de 4.'),
-        ('carrusel', f'{E}/heladeria-4-cierre.png', '04-carrusel-4-cierre.png',
-         'Ejemplo de la semana: Heladería. Así podría quedar la página de tu negocio, con tu menú, tus precios y '
-         'un botón para pedir por WhatsApp. Compártelo con alguien que tenga negocio\n\n' + HT),
-        ('story', f'{E}/story-encuesta.png', '05-story-encuesta.png',
+    ('2026-12-02', 'Miércoles 2 de diciembre', 'Post ejemplo de la semana (repostería) + story encuesta', [
+        ('post', f'{R}/reposteria-post.png', '01-post-ejemplo-reposteria.png',
+         'Ejemplo de la semana: Repostería. Así podría quedar la página de tu negocio: tu menú con precios, '
+         'galería de fotos, horario y un botón para pedir por WhatsApp. Mírala en vivo en '
+         'sitioya.vercel.app/redes/semana/reposteria (negocio y precios de ejemplo). ¿Quieres la tuya? '
+         'Escríbenos por WhatsApp al 6919-7559\n\n' + HT),
+        ('story', f'{E}/story-encuesta.png', '02-story-encuesta.png',
          'Story. En el recuadro grande va el sticker de encuesta "¿Tu negocio tiene página web?" con Sí / No. '
          'En el recuadro chico de abajo va el sticker de mención @sitioya.pty.'),
     ]),
