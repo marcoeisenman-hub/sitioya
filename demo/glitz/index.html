@@ -37,7 +37,7 @@ nav .links a{text-decoration:none;color:var(--soft)}nav .links a:hover{color:var
 .hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:76px}
 .kick{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fucsia)}
 .hero h1{font-size:clamp(50px,8vw,104px);font-weight:700;margin:18px 0 10px}
-.hero h1 em{font-style:italic;background:linear-gradient(100deg,var(--oro) 10%,var(--oro2) 45%,var(--oro) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 4s ease-in-out infinite}
+.hero h1 em{font-style:italic;background:linear-gradient(100deg,#7F611B 10%,#A8842F 45%,#7F611B 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 4s ease-in-out infinite}
 @keyframes brillo{0%,100%{background-position:0 0}50%{background-position:100% 0}}
 .hero p.l{font-size:20px;color:var(--soft);max-width:520px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -102,7 +102,7 @@ section{padding:84px 0;scroll-margin-top:72px}
 .cta small{display:block;margin-top:16px;color:var(--soft)}
 footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30}
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.js .rv.on{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.js .rv.on,.js .rv:focus-within{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
