@@ -167,8 +167,8 @@ footer b{color:var(--tinta);font-weight:600}
   </ol>
   <div class="reservar-box">
     <p>El botón abre WhatsApp con un mensaje ya escrito. Solo lo mandas.</p>
-    <a class="btn btn-ws" id="enviar" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Escribir a Luna</a>
-    <p class="muestra">Muestra: aquí va el número de Luna. Por ahora el botón abre WhatsApp para que elijas a quién mandarlo.</p>
+    <a class="btn btn-ws" id="enviar" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg><span id="enviar-txt">Probar mensaje en WhatsApp</span></a>
+    <p class="muestra" id="muestra">Muestra: aquí va el número de Luna. Por ahora el botón abre WhatsApp para que elijas a quién mandarlo.</p>
   </div>
 </div></section>
 </main>
@@ -187,7 +187,7 @@ footer b{color:var(--tinta);font-weight:600}
   var url='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(texto);
   document.getElementById('enviar').href=url;
   // con número puesto, todos los botones abren WhatsApp directo
-  if(NUMERO){document.querySelectorAll('.js-ws').forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener';});}
+  if(NUMERO){document.getElementById('enviar-txt').textContent='Escribir a Luna';document.getElementById('muestra').hidden=true;document.querySelectorAll('.js-ws').forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener';});}
 })();
 </script>
 </body>
