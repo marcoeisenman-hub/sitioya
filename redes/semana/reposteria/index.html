@@ -152,7 +152,10 @@ h2 em{font-weight:500;color:var(--ciruela2)}
 .horas li.hoy{background:rgba(255,255,255,.1)}
 .horas li.hoy span::after{content:"Hoy";margin-left:8px;font-size:11px;font-weight:700;background:var(--rosa);color:var(--ciruela);padding:2px 8px;border-radius:999px;vertical-align:2px}
 .panel p{color:#E9D9EC}
-form{display:grid;gap:12px;margin-top:20px}
+form{display:none;gap:12px;margin-top:20px}
+.js form{display:grid}
+.js .sin-js{display:none}
+.sin-js{margin-top:20px}
 label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:#F6EAF8}
 input,select,textarea{font:16px var(--cuerpo);min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid transparent;background:#FFF8F1;color:var(--texto);width:100%}
 textarea{min-height:90px;resize:vertical}
@@ -372,7 +375,8 @@ footer a{font-weight:600}
         <div id="encargo">
           <span class="pre">Encargo</span>
           <h2>Arma tu <em>pedido</em></h2>
-          <form id="form">
+          <p class="sin-js"><a class="btn" href="https://wa.me/50769197559?text=Hola%20SitioYa%2C%20vi%20la%20reposter%C3%ADa%20de%20ejemplo%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></p>
+          <form id="form" action="#encargo">
             <label>Nombre<input name="Nombre" autocomplete="name" required></label>
             <div class="dos">
               <label>Producto<select name="Producto" id="producto">
@@ -435,6 +439,9 @@ document.documentElement.classList.add("js");
 
   // Marca el día de hoy en el horario
   var d = new Date().getDay();
+  try { // día de hoy en Panamá, no en la zona del visitante
+    d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/Panama" }).format(new Date()));
+  } catch (e) {}
   var dia = d === 1 ? 1 : (d >= 2 && d <= 5) ? 2 : d;
   var li = document.querySelector('#horas li[data-d="' + dia + '"]');
   if (li) li.classList.add("hoy");

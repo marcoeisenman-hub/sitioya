@@ -24,7 +24,10 @@ R_CIRUELA = '#3A1F3D'; R_MALVA = '#EEDDF3'; R_ROSA = '#F4B9C4'; R_VERDE = '#E5F0
 CAPTURA = r"""
 const {chromium}=require(process.argv[1]+'/tools/reels/node_modules/playwright-core');
 (async()=>{
-  const b=await chromium.launch({executablePath:process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell'});
+  const fs=require('fs');
+  const fijo=process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+  const ruta=process.env.PW_CHROME||(fs.existsSync(fijo)?fijo:undefined); // si no, Playwright busca su Chromium
+  const b=await chromium.launch(ruta?{executablePath:ruta}:{});
   const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
   await p.goto('file://'+process.argv[2],{waitUntil:'networkidle'});
   await p.addStyleTag({content:'*,*::before,*::after{animation-play-state:paused!important}'});
