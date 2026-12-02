@@ -105,8 +105,8 @@ footer b{color:var(--tinta);font-weight:600}
 
 <header class="top"><div class="w">
   <a class="marca" href="#main"><b>Luna Nails Studio</b><span>Belleza en cada detalle</span></a>
-  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#domicilio">A domicilio</a><a href="#fotos">Fotos</a><a href="#reservar">Reservar</a></nav>
-  <a class="btn btn-ws js-ws" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#domicilio">A domicilio</a><a href="#trabajos">Fotos</a><a href="#agenda">Reservar</a></nav>
+  <a class="btn btn-ws js-ws" href="#agenda"><svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
 </div></header>
 
 <main id="main">
@@ -116,7 +116,7 @@ footer b{color:var(--tinta);font-weight:600}
     <p>Hago Soft Gel, Polygel y manicure a domicilio aquí en Panamá. Tú me dices el día y la hora, y yo llego a tu casa con todo lo necesario.</p>
     <p>Para cuadrar tu cita, escríbeme por WhatsApp.</p>
     <div class="botones">
-      <a class="btn btn-ws js-ws" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Reservar por WhatsApp</a>
+      <a class="btn btn-ws js-ws" href="#agenda"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Reservar por WhatsApp</a>
       <a class="btn btn-sec" href="#servicios">Ver servicios</a>
     </div>
   </div>
@@ -131,12 +131,12 @@ footer b{color:var(--tinta);font-weight:600}
     <li><h3>Polygel</h3><p>Para alargar tus uñas o darles más fuerza si se te parten fácil. Aguantan bastante y no se sienten pesadas.</p></li>
     <li><h3>Manicure</h3><p>Limpieza, cutícula, forma y esmalte. Para cuando quieres las manos arregladas sin nada extra.</p></li>
   </ul>
-  <p class="precio">Los precios los paso por WhatsApp, porque cambian según el largo y el diseño. <a class="js-ws" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener">Pregúntame aquí</a>.</p>
+  <p class="precio">Los precios los paso por WhatsApp, porque cambian según el largo y el diseño. <a class="js-ws" href="#agenda">Pregúntame aquí</a>.</p>
 </div></section>
 
 <section id="domicilio" aria-labelledby="t-casa"><div class="w casa">
   <img src="img/manicure-limando.jpg" width="750" height="1000" alt="Manicurista con guantes limando las uñas de una clienta sobre una mesa blanca" loading="lazy">
-  <div class="txt">
+  <div class="txt" id="sobre">
     <h2 id="t-casa">Voy a tu casa</h2>
     <p>No tienes que manejar, ni buscar estacionamiento, ni esperar en un salón. Me pasas la dirección de tu PH y el día que te queda mejor, y yo llego.</p>
     <p>Solo necesito una mesa y un sitio con buena luz. Puede ser en tu apartamento o en el área social del edificio, si lo permiten.</p>
@@ -144,7 +144,7 @@ footer b{color:var(--tinta);font-weight:600}
   </div>
 </div></section>
 
-<section id="fotos" aria-labelledby="t-fotos"><div class="w">
+<section id="trabajos" aria-labelledby="t-fotos"><div class="w">
   <h2 id="t-fotos">Fotos</h2>
   <div class="fotos">
     <img src="img/unas-french-azul.jpg" width="750" height="1000" alt="Uñas cortas color nude con punta francesa azul" loading="lazy">
@@ -158,7 +158,7 @@ footer b{color:var(--tinta);font-weight:600}
   <p class="ig">Más trabajos en Instagram: <a href="https://www.instagram.com/lunailsestudio/" target="_blank" rel="noopener">@lunailsestudio</a></p>
 </div></section>
 
-<section id="reservar" aria-labelledby="t-res"><div class="w">
+<section id="agenda" aria-labelledby="t-res"><div class="w">
   <h2 id="t-res">Cómo reservar</h2>
   <ol class="pasos">
     <li><b>Escríbeme por WhatsApp</b> y dime qué te quieres hacer. Si tienes foto del diseño, mándala.</li>
@@ -167,7 +167,7 @@ footer b{color:var(--tinta);font-weight:600}
   </ol>
   <div class="reservar-box">
     <p>El botón abre WhatsApp con un mensaje ya escrito. Solo lo mandas.</p>
-    <a class="btn btn-ws js-ws" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Escribir a Luna</a>
+    <a class="btn btn-ws" id="enviar" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Escribir a Luna</a>
     <p class="muestra">Muestra: aquí va el número de Luna. Por ahora el botón abre WhatsApp para que elijas a quién mandarlo.</p>
   </div>
 </div></section>
@@ -178,14 +178,16 @@ footer b{color:var(--tinta);font-weight:600}
   <span>Muestra hecha por SitioYa</span>
 </div></footer>
 
-<a class="flotante js-ws" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20hacerme%20las%20u%C3%B1as.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20libres%3F" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="28" height="28" aria-hidden="true"><use href="#wa"/></svg></a>
+<a class="flotante js-ws" href="#agenda" aria-label="Reservar por WhatsApp"><svg width="28" height="28" aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 (function(){
   var NUMERO=''; // aquí va su número, ej. '507XXXXXXXX'
   var texto='Hola Luna, quiero hacerme las uñas. ¿Qué días tienes libres?';
   var url='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(texto);
-  document.querySelectorAll('.js-ws').forEach(function(a){a.href=url;});
+  document.getElementById('enviar').href=url;
+  // con número puesto, todos los botones abren WhatsApp directo
+  if(NUMERO){document.querySelectorAll('.js-ws').forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener';});}
 })();
 </script>
 </body>
