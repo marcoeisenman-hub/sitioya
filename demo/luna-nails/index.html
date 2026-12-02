@@ -128,7 +128,7 @@ section{padding:80px 0;scroll-margin-top:70px}
 .armar{margin-top:30px;background:linear-gradient(140deg,var(--card),var(--crema2));border:1px solid var(--line);border-radius:30px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 @media(max-width:860px){.armar{grid-template-columns:1fr}}
 .armar h3{font-size:34px;margin-bottom:6px}
-.armar fieldset{border:0;padding:0;margin-top:16px}
+.armar fieldset{border:0;padding:0;margin-top:16px;display:none}.js .armar fieldset{display:block}
 .armar legend{font-weight:700;font-size:14px;margin-bottom:10px}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{position:relative}
@@ -257,7 +257,7 @@ footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
   <div class="armar rv" id="armar">
     <div>
       <h3>Arma tu mensaje</h3>
-      <p class="lead" style="font-size:16px">Escoge el servicio y te dejamos el mensaje listo para mandar.</p>
+      <p class="lead" style="font-size:16px">Te dejamos el mensaje listo para mandar.</p>
       <fieldset>
         <legend>¿Qué servicio quieres?</legend>
         <div class="chips">
@@ -268,8 +268,8 @@ footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
       </fieldset>
     </div>
     <div>
-      <p class="burbuja" aria-live="polite"><small>Tu mensaje</small><span id="msg">Hola Luna, quiero reservar Soft Gel a domicilio. ¿Qué días tienes disponibles?</span></p>
-      <a class="btn p" id="enviar" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20reservar%20Soft%20Gel%20a%20domicilio.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20disponibles%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</a>
+      <p class="burbuja" aria-live="polite"><small>Tu mensaje</small><span id="msg">Hola Luna, quiero reservar una cita a domicilio. ¿Qué días tienes disponibles?</span></p>
+      <a class="btn p" id="enviar" href="https://wa.me/?text=Hola%20Luna%2C%20quiero%20reservar%20una%20cita%20a%20domicilio.%20%C2%BFQu%C3%A9%20d%C3%ADas%20tienes%20disponibles%3F" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</a>
       <span class="ojo">Muestra: aquí va su número de WhatsApp. Por ahora este botón abre WhatsApp para elegir a quién mandarlo.</span>
     </div>
   </div>
@@ -296,7 +296,7 @@ footer{padding:40px 0 110px;text-align:center;color:var(--soft);font-size:14px}
     var t='Hola Luna, quiero reservar '+(s?s.value:'una cita')+' a domicilio. ¿Qué días tienes disponibles?';
     msg.textContent=t;env.href='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(t);
   }
-  f.addEventListener('change',armar);
+  f.addEventListener('change',armar);armar();
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12}):null;
   document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('on');});
 })();
