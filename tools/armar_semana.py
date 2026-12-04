@@ -71,8 +71,8 @@ DIAS = [
          'negocio, escríbenos por WhatsApp al 6919-7559.\n\nMarco Eisenman y Camille Shabetay\n\n' + HTG),
         ('story', f'{P}/giveaway-ganador-story-1080x1920.png', '02-story-ganador-giveaway.png',
          'Story del ganador. En el recuadro punteado va el sticker de mención de @josephhanonog. Súbela antes de '
-         'Shabat, junto con el post. Después sube como otra story el video de App Sorteos (la prueba del sorteo), '
-         'también con la mención de @josephhanonog.'),
+         'Shabat, junto con el post. Después sube como otra story el video del sorteo que quedó en tu celular de '
+         'App Sorteos (la prueba), también con la mención de @josephhanonog. Ese video no está en esta página.'),
     ]),
 ]
 
