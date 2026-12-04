@@ -66,11 +66,11 @@ DIAS = [
     ]),
     ('2026-12-04', 'Viernes 4 de diciembre', 'Anuncio del ganador del giveaway', [
         ('post', f'{P}/giveaway-ganador-1080x1350.png', '01-post-ganador-giveaway.png',
-         '¡Tenemos ganador del giveaway! Felicidades [ganador], te ganaste tu página web Básica gratis. Te '
+         '¡Tenemos ganador del giveaway! Felicidades @josephhanonog, te ganaste tu página web Básica gratis. Te '
          'escribimos por mensaje para empezar.\n\nGracias a todos los que participaron. Si quieres la página de tu '
          'negocio, escríbenos por WhatsApp al 6919-7559.\n\nMarco Eisenman y Camille Shabetay\n\n' + HTG),
         ('story', f'{P}/giveaway-ganador-story-1080x1920.png', '02-story-ganador-giveaway.png',
-         'Story del ganador. En el recuadro punteado va el sticker de mención de [ganador]. Súbela antes de '
+         'Story del ganador. En el recuadro punteado va el sticker de mención de @josephhanonog. Súbela antes de '
          'Shabat, junto con el post.'),
     ]),
 ]
