@@ -165,6 +165,7 @@ textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ambar);box-shadow:0 0 0 3px rgba(244,163,64,.4)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .panel .btn{background:var(--ambar);color:var(--tinta);width:100%}
+input[readonly]{opacity:.75;cursor:default}
 .aviso-form{margin:2px 0 0;font-size:13px;line-height:1.45;color:#B9D3C9}
 
 /* Galería */
@@ -397,8 +398,8 @@ footer a{font-weight:700}
           <p class="sin-js"><a class="btn" href="https://wa.me/50769197559?text=Hola%20SitioYa%2C%20vi%20la%20veterinaria%20de%20ejemplo%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD" target="_blank" rel="noopener">Agendar por WhatsApp</a></p>
           <form id="form" action="#cita">
             <div class="dos">
-              <label>Tu nombre<input name="Nombre" value="Ana (de prueba)" autocomplete="off"></label>
-              <label>Tu mascota<input name="Mascota" value="Toby (de prueba)" autocomplete="off"></label>
+              <label>Tu nombre<input name="Nombre" value="Ana (de prueba)" readonly tabindex="-1"></label>
+              <label>Tu mascota<input name="Mascota" value="Toby (de prueba)" readonly tabindex="-1"></label>
             </div>
             <div class="dos">
               <label>Es un<select name="Especie"><option>Perro</option><option>Gato</option><option>Otro</option></select></label>
