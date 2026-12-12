@@ -253,6 +253,57 @@
      }
     ]
    }
+  ],
+  "pagina-vieja": [
+   {
+    "id": "gancho",
+    "min": 2.8,
+    "lineas": [
+     {
+      "say": "¿Tu página se ve así en el celular?",
+      "sub": "¿Tu página se ve así en el celular?",
+      "at": 0.15
+     }
+    ]
+   },
+   {
+    "id": "antes",
+    "min": 5.4,
+    "lineas": [
+     {
+      "say": "Letra chiquita, sin precios, y nadie sabe cómo reservar.",
+      "sub": "Letra chiquita, sin precios, y nadie sabe cómo reservar.",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "id": "despues",
+    "min": 9.6,
+    "lineas": [
+     {
+      "say": "Hecha a la medida se ve así: encuentras el corte y ves el precio.",
+      "sub": "Hecha a la medida se ve así: encuentras el corte y ves el precio.",
+      "at": 0.7
+     },
+     {
+      "say": "Y reservas por WhatsApp en un toque.",
+      "sub": "Y reservas por WhatsApp en un toque.",
+      "at": 5.6
+     }
+    ]
+   },
+   {
+    "id": "cierre",
+    "min": 5.6,
+    "lineas": [
+     {
+      "say": "Básica desde noventa y nueve dólares. Escríbenos por di em.",
+      "sub": "Básica desde $99. Escríbenos por DM @sitioya.pty",
+      "at": 0.45
+     }
+    ]
+   }
   ]
  }
 }

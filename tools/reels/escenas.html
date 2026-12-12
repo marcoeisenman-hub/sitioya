@@ -106,7 +106,7 @@ function telefono(w, h, parent = ST) {
 function pagina(ph, nombre) { // la página de ejemplo real dentro del teléfono
   const k = ph.sw / 390;
   const f = mk("iframe", "", ph.scr, null, { width: "390px", height: (ph.sh / k) + "px", transform: `scale(${k})` });
-  f.src = `/plantillas/${nombre}.html`;
+  f.src = nombre.startsWith("/") ? nombre : `/plantillas/${nombre}.html`; // con "/" adelante: ruta completa (ej. la página vieja del reel 5)
   const listo = new Promise((r, mal) => {
     const plazo = setTimeout(() => mal(new Error(`la página ${nombre} no cargó en 20 s`)), 20000);
     f.addEventListener("error", () => { clearTimeout(plazo); mal(new Error(`no se pudo abrir la página ${nombre}`)); }, { once: true });
@@ -213,7 +213,7 @@ function barrido(t0, forma = "circulo") {
   sfx("whoosh", t0 - .35, 1);
   return t => {
     const a = P(t, t0 - .35, .35), b = P(t, t0 + .05, .4);
-    if (t < t0 - .35 || b >= 1) { e.style.visibility = "hidden"; return; }
+    if (t < t0 - .35 || b >= 1) { e.style.visibility = "hidden"; lg.style.visibility = "hidden"; return; }
     e.style.visibility = "visible";
     e.style.clipPath = `circle(${(eio(a) * 1150).toFixed(1)}px at 540px 960px)`;
     e.style.transform = `translateY(${(-eio(b) * 1920).toFixed(1)}px)`;
@@ -672,11 +672,130 @@ function v4() {
   };
 }
 
+/* =========================================================
+   5) ANTES Y DESPUÉS DE UNA PÁGINA (vieja vs hecha a la medida)
+   Negocio de ejemplo: Norte Barber Co. (plantillas/barberia.html);
+   el "antes" es tools/reels/antes-barberia.html, hecha para computadora y sin adaptarse al celular.
+   ========================================================= */
+function v5() {
+  HIDE_SUBS = ["gancho", "cierre"];
+  const bg = fondo([["#FFE3DC", 620, 620, 1240], ["#D9F3EC", 520, -200, 80]]);
+  const br = marca();
+  const G = sc("gancho"), A = sc("antes"), D = sc("despues"), C = sc("cierre");
+  // gancho
+  const filas = [[["¿Tu"], ["página"]], [["se"], ["ve"], ["así"]], [["en"], ["el"]], [["celular?", "var(--coral)"]]];
+  const hs = filas.map((f, i) => palabras(ST, f, 80, 250 + i * 158, 158));
+  const tG = ["¿Tu", "página", "se", "ve", "así", "en", "el", "celular?"].map(w => wt("gancho", w));
+  tG.forEach((x, i) => sfx(i === 7 ? "thud" : "pop", x, i === 7 ? .9 : .4));
+  const tGi = [tG.slice(0, 2), tG.slice(2, 5), tG.slice(5, 7), tG.slice(7)];
+  // etiquetas
+  const pa = mk("div", "a pill", ST, "ANTES", { background: "var(--navy)", color: "#fff" });
+  const pd = mk("div", "a pill", ST, "DESPUÉS", { background: "var(--mint)", color: "var(--navy)" });
+  const sub1 = mk("div", "a h", ST, "Página vieja", { fontSize: "64px" });
+  const sub2 = mk("div", "a h", ST, "A la medida", { fontSize: "64px" });
+  // teléfono: primero la página vieja, después la de verdad
+  const ph = telefono(600, 1150);
+  const vieja = pagina(ph, "/tools/reels/antes-barberia.html");
+  const nueva = pagina(ph, "barberia");
+  nueva.f.style.visibility = "hidden";
+  // sin animaciones, la portada de la barbería quedaría escondida: se deja en su estado final
+  nueva.listo.then(() => { const d = nueva.f.contentDocument, st = d.createElement("style"); st.textContent = ".hero h1 span i{transform:none!important}.hero p,.hero .ctas{opacity:1!important}.himg{clip-path:none!important}.himg img{transform:scale(1.02)!important}"; d.head.appendChild(st); }).catch(() => {});
+  const tCh = wt("antes", "chiquita,"), tPr = wt("antes", "precios,"), tRe = wt("antes", "reservar.");
+  const stk = [["Letra chiquita", tCh, 40, 620, -6], ["Sin precios", tPr, 500, 1150, 5], ["¿Cómo reservo?", tRe, 60, 1310, -4]].map(([txt, t, x, y, r]) => ({ e: mk("div", "a sticker", ST, txt), t, x, y, r }));
+  stk.forEach(s => sfx("pop", s.t, 1));
+  // zoom a la página vieja: punto de la página (en px de 390) que queda al centro de la pantalla
+  const zoomK = [[A.t + .2, 1], [tCh + .1, 2.1], [tPr - .25, 2.1], [tPr + .35, 1.55], [tRe + .2, 1.55], [A.t + A.d - .35, 1]];
+  const focoX = [[A.t + .2, 195], [tCh + .1, 236], [tPr - .25, 236], [tPr + .35, 250], [tRe + .2, 250], [A.t + A.d - .35, 195]];
+  const focoY = [[A.t + .2, 260], [tCh + .1, 205], [tPr - .25, 205], [tPr + .35, 297], [tRe + .2, 297], [A.t + A.d - .35, 260]];
+  sfx("whoosh", tCh - .3, .3); sfx("whoosh", tPr - .2, .3);
+  // después: chat de WhatsApp del negocio
+  const wa = mk("div", "", ph.scr, null, { position: "absolute", inset: "0", background: "#EFE7DD", transform: "translateX(100%)", zIndex: 30 });
+  wa.innerHTML = STATUS("#fff").replace('class="sb"', 'class="sb" style="background:#171717;color:#fff"') + `<div style="background:#171717;color:#fff;display:flex;align-items:center;gap:18px;padding:6px 26px 22px"><div class="av" style="background:#C8A165;color:#0F0F0F;width:70px;height:70px;font-size:32px">N</div><div><div style="font-weight:800;font-size:32px">Norte Barber Co.</div><div style="font-size:22px;opacity:.8">en línea</div></div></div>`;
+  const pedido = mk("div", "bub wa", wa, "Hola, quiero reservar: Fade / degradado. ¿Tienen el sábado?", { top: "270px" });
+  const listoB = mk("div", "bub in", wa, "¡Claro! Te esperamos el sábado a las 10.", { top: "460px" });
+  const anillo = mk("div", "", ph.scr, null, { position: "absolute", left: "0", top: "0", border: "6px solid #FF6B5B", borderRadius: "18px", boxShadow: "0 0 0 8px rgba(255,107,91,.25)", zIndex: 20, pointerEvents: "none" });
+  const tq = toque(ph.scr);
+  const tCo = wt("despues", "corte"), tPc = wt("despues", "precio."), tRv = wt("despues", "reservas"), tWA = wt("despues", "WhatsApp");
+  const tTap = tRv - .55;
+  const chips = [["Se ve bien en el celular", D.t + 1.0, 26, 1140, -3], ["Precios a la vista", tPc, 560, 930, 3], ["Reserva por WhatsApp", tWA - .05, 470, 1300, 2]].map(([txt, t, x, y, r]) => ({ e: mk("div", "a chip", ST, `<span class="ck">${CHECK}</span>${txt}`), t, x, y, r, txt }));
+  chips.forEach(c => sfx("pop", c.t, .8));
+  sfx("whoosh", D.t + 1.6, .3); sfx("sparkle", tCo, .5);
+  sfx("tap", tTap, 1); sfx("whoosh", tTap + .15, .35); sfx("send", tTap + .9, .8); sfx("ding", tTap + 2.0, .8);
+  const nota = mk("div", "a note", ST, "Negocio de ejemplo");
+  const bar = barrido(D.t);
+  const fin = cierre("cierre", [
+    { html: `<span class="pill" style="background:var(--navy);color:#fff;font-size:54px;letter-spacing:0">Básica desde $99</span>`, at: wt("cierre", "Básica"), y: 800 },
+    { html: `<div class="h" style="font-size:112px">Escríbenos por DM</div>`, at: wt("cierre", "Escríbenos"), y: 1010, dm: true },
+    { html: `<span class="pill" style="background:var(--wa);color:#fff;font-size:52px;letter-spacing:0">${CHAT("#fff", 48)}o al 6919-7559</span>`, at: wt("cierre", "Escríbenos") + 1.2, y: 1450 },
+  ]);
+  const subs = subtitulos();
+  const PH_X = 240, PH_Y = 330;
+  let servY = null, filaFade = null;
+  return t => {
+    bg(t);
+    br(t, 1 - P(t, C.t - .2, .3));
+    // gancho
+    const sal = eio(P(t, A.t - .25, .45));
+    hs.forEach((h, i) => { h.upd(t, tGi[i], 1 - sal); h.e.style.marginTop = (-sal * 120) + "px"; });
+    // etiquetas
+    const ia = spr(P(t, A.t + .05, .6)), oa = P(t, D.t - .3, .2);
+    tf(pa, { x: 80, y: 196 + (1 - ia) * -40, o: cl(ia * 2) * (1 - oa) });
+    tf(sub1, { x: 120 + pa.offsetWidth, y: 204, o: cl(P(t, A.t + .2, .3)) * (1 - oa) });
+    const id = spr(P(t, D.t + .25, .6)), od = P(t, C.t - .3, .25);
+    tf(pd, { x: 80, y: 196 + (1 - id) * -40, o: cl(id * 2) * (1 - od) });
+    tf(sub2, { x: 120 + pd.offsetWidth, y: 204, o: cl(P(t, D.t + .4, .3)) * (1 - od) });
+    // teléfono
+    const sube = eio(P(t, A.t - .3, .8));
+    const shake = t > tRe + .2 && t < A.t + A.d - .2 ? Math.sin(t * 70) * 5 * (1 - P(t, A.t + A.d - .6, .4)) : 0;
+    const entra = eo(P(t, .1, .7));
+    const pd2 = spr(P(t, D.t + .1, .8));
+    const salePh = eio(P(t, C.t - .35, .45));
+    let y = lerp(1160 + (1 - entra) * 700, PH_Y, sube), r = lerp(-7, 0, sube) + shake * .15;
+    if (t >= D.t) { y = PH_Y + (1 - pd2) * 260 + salePh * 1900; r = salePh * 12; }
+    tf(ph.el, { x: PH_X + shake, y, r, o: t < .1 ? 0 : 1 });
+    const antes = t < D.t;
+    vieja.f.style.visibility = antes ? "visible" : "hidden"; nueva.f.style.visibility = antes ? "hidden" : "visible";
+    if (antes) {
+      const z = kf(t, zoomK), fx = kf(t, focoX), fy = kf(t, focoY);
+      const q = z - 1; // 0 sin zoom; desde 2x el punto ya queda centrado
+      const cx = ph.sw / 2, cy = ph.sh / 2;
+      const tx = lerp(0, cx - fx * vieja.k * z, cl(q)), ty = lerp(0, cy - fy * vieja.k * z, cl(q));
+      vieja.f.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${(vieja.k * z).toFixed(4)})`;
+    }
+    stk.forEach(s => { const q = spr(P(t, s.t - .05, .6)); tf(s.e, { x: s.x, y: s.y + (1 - q) * 60 + Math.sin(t * 2 + s.x) * 6, s: .4 + .6 * q, r: s.r * q, o: cl(P(t, s.t - .05, .12)) * (1 - P(t, D.t - .4, .2)) }); });
+    // después
+    if (!antes) {
+      const d = nueva.f.contentDocument;
+      if (servY === null) {
+        const sv = d.getElementById("servicios");
+        servY = sv ? sv.getBoundingClientRect().top + d.defaultView.scrollY - 10 : 1500; // el título "Servicios" queda debajo de la barra
+        filaFade = [...d.querySelectorAll("#servicios .row")][1] || null;
+      }
+      nueva.scroll(kf(t, [[D.t, 0], [D.t + 1.1, 0], [tCo - .15, servY]]));
+      let fr = null;
+      if (filaFade) { const b = filaFade.getBoundingClientRect(); fr = { x: b.left * nueva.k, y: b.top * nueva.k, w: b.width * nueva.k, h: b.height * nueva.k }; }
+      const qa = spr(P(t, tCo - .05, .5));
+      if (fr) Object.assign(anillo.style, { left: (fr.x - 6) + "px", top: (fr.y - 6) + "px", width: (fr.w + 12) + "px", height: (fr.h + 12) + "px" });
+      anillo.style.opacity = (cl(P(t, tCo - .05, .15)) * (1 - P(t, tTap + .2, .2))).toFixed(3);
+      anillo.style.transform = `scale(${(1.08 - .08 * qa).toFixed(4)})`;
+      if (fr) tq(t, tTap, fr.x + fr.w * .72, fr.y + fr.h / 2);
+      const sh = eio(P(t, tTap + .15, .5));
+      wa.style.transform = `translateX(${((1 - sh) * 100).toFixed(2)}%)`;
+      const b1 = spr(P(t, tTap + .9, .5)), b2 = spr(P(t, tTap + 2.0, .5));
+      tf(pedido, { y: (1 - b1) * 40, s: .9 + .1 * b1, o: cl(P(t, tTap + .9, .1)) });
+      tf(listoB, { y: (1 - b2) * 40, s: .9 + .1 * b2, o: cl(P(t, tTap + 2.0, .1)) });
+    } else { wa.style.transform = "translateX(100%)"; anillo.style.opacity = 0; }
+    tf(nota, { x: 540 - nota.offsetWidth / 2, y: 1486 + 160, o: t >= A.t + .3 && t < C.t - .3 && Math.abs(t - D.t) > .4 ? 1 : 0 });
+    chips.forEach(c => { const q = spr(P(t, c.t - .05, .6)); tf(c.e, { x: c.x, y: c.y + (1 - q) * 50 + Math.sin(t * 2.2 + c.y) * 5, s: .5 + .5 * q, r: c.r * q, o: cl(P(t, c.t - .05, .12)) * (1 - P(t, c.txt === "Reserva por WhatsApp" ? C.t - .4 : tTap + .4, .25)) }); });
+    bar(t); fin(t); subs(t);
+  };
+}
+
 /* ---------- arranque ---------- */
 window.preparar = async (nombre, tiempos) => {
   TL = tiempos; SC = Object.fromEntries(tiempos.escenas.map(e => [e.id, e]));
   await document.fonts.load("900 60px DM"); await document.fonts.load("600 60px DM");
-  const f = { "antes-despues": v1, "como-funciona": v2, "tu-negocio-en-internet": v3, planes: v4 }[nombre];
+  const f = { "antes-despues": v1, "como-funciona": v2, "tu-negocio-en-internet": v3, planes: v4, "pagina-vieja": v5 }[nombre];
   if (!f) throw new Error("video desconocido " + nombre);
   window.render = f();
   await Promise.race([Promise.all(LISTOS), new Promise((_, mal) => setTimeout(() => mal(new Error("las páginas de ejemplo no cargaron en 45 s")), 45000))]);

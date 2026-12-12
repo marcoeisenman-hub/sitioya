@@ -17,7 +17,7 @@ const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const tiempos = JSON.parse(fs.readFileSync(path.join(trabajo, "tiempos.json"), "utf8"));
 
 // servidor local de solo lectura, solo con lo que usa el render: escenas, letra, páginas de ejemplo y fotos
-const PERMITIDO = /^\/(tools\/reels\/(escenas\.html|DMSans\.ttf)|plantillas\/[a-z-]+\.html|img\/[\w\/.-]+\.(jpe?g|png|webp|svg))$/;
+const PERMITIDO = /^\/(tools\/reels\/(escenas\.html|DMSans\.ttf|antes-[a-z-]+\.html)|plantillas\/[a-z-]+\.html|img\/[\w\/.-]+\.(jpe?g|png|webp|svg))$/;
 const TIPOS = { ".html": "text/html; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ttf": "font/ttf" };
 const raizReal = fs.realpathSync(raiz);
 const srv = http.createServer((req, res) => {
@@ -35,7 +35,8 @@ const base = `http://127.0.0.1:${srv.address().port}`;
 
 let b, ff;
 try {
-  b = await chromium.launch({ headless: true });
+  // PW_CHROME: ruta a un Chromium ya bajado (si el de esta versión de Playwright no está instalado)
+  b = await chromium.launch({ headless: true, executablePath: process.env.PW_CHROME || undefined });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   // sin internet: las letras de Google de las páginas de ejemplo no deben trabar la carga
   await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.request().url().includes("fonts.g") ? r.continue() : r.abort());

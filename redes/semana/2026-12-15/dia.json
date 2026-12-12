@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-12-15",
+  "titulo": "Martes 15 de diciembre",
+  "plan": "Reel antes/después \"¿Tu página se ve así?\" + post (comparte el reel también en tu story)",
+  "link": "https://sitioya.vercel.app/redes/semana/2026-12-15/",
+  "piezas": [
+    {
+      "tipo": "reel",
+      "archivo": "01-reel-antes-despues-pagina.mp4",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-15/01-reel-antes-despues-pagina.mp4",
+      "caption": "¿Tu página se ve así en el celular? Letra chiquita, sin precios y sin forma de reservar. Hecha a la medida, tus clientes ven tus servicios con precio y te escriben directo por WhatsApp para reservar. ¿La tuya necesita un cambio? Escríbenos por WhatsApp al 6919-7559 (negocio de ejemplo)\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "portada",
+      "archivo": "02-portada-reel-antes-despues-pagina.jpg",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-15/02-portada-reel-antes-despues-pagina.jpg",
+      "caption": "Portada del reel antes/después (se elige al subir el reel)."
+    },
+    {
+      "tipo": "post",
+      "archivo": "03-post-antes-y-despues-pagina.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-15/03-post-antes-y-despues-pagina.png",
+      "caption": "Antes y después: la misma barbería con una página vieja y con una página hecha a la medida. Se ve bien en el celular, los precios están a la vista y se reserva por WhatsApp en un toque. Escríbenos por WhatsApp al 6919-7559 y te decimos cómo quedaría la tuya (negocio de ejemplo)\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    }
+  ]
+}

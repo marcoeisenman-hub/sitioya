@@ -88,3 +88,12 @@ Caption:
 `python3 tools/armar_contenido.py` arma `contenido/<fecha>/` (los días que ya existen no se tocan; `--rehacer` los arma de nuevo y guarda el anterior en `contenido/_anterior/`) (del 2026-11-27 al 2026-12-03, según el plan semanal) con cada imagen o video final y su caption en un `.txt` al lado. `contenido/` no va a Git ni a Vercel: es para subirlo a la carpeta de Drive. El post del giveaway (premio: página Básica gratis; cierra jue 3-dic, ganador vie 4-dic) sale de `tools/redes_giveaway.py` (ver `redes/posts/LEEME.md`).
 
 Recordatorio: negocios ficticios, sin marcas ni logos de terceros y sin reseñas ni cifras inventadas.
+
+### 6) ¿Tu página se ve así? (página vieja vs hecha a la medida) — martes 15-dic
+`tools/reels/hacer_reels.sh pagina-vieja` → `redes/videos/pagina-vieja.mp4` (24.4 s) + portada `.jpg`. Negocio de ejemplo: Norte Barber Co. (la página vieja es `tools/reels/antes-barberia.html`; la nueva, `plantillas/barberia.html`). Si el Chromium de Playwright no está bajado, usar `PW_CHROME=<ruta al chrome-headless-shell>`.
+| Segundos | Qué va |
+|---|---|
+| 0-3 | Gancho: "¿Tu página se ve así en el celular?" (la página vieja, chiquita) |
+| 3-9 | Antes: zoom a la letra chiquita, "Sin precios", "¿Cómo reservo?" |
+| 9-19 | Después: la página a la medida, el corte con su precio y la reserva por WhatsApp |
+| 19-24 | Cierre: Básica desde $99, Escríbenos por DM @sitioya.pty o al 6919-7559 |

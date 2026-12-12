@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-17",
+  "titulo": "Jueves 17 de diciembre",
+  "plan": "Post precios claros + story",
+  "link": "https://sitioya.vercel.app/redes/semana/2026-12-17/",
+  "piezas": [
+    {
+      "tipo": "post",
+      "archivo": "01-post-precios-claros.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-17/01-post-precios-claros.png",
+      "caption": "Precios claros: Básica $99 y Completa $199, las dos hechas a la medida de tu negocio. Pagas una sola vez y el mantenimiento de $29/mes es opcional. Escríbenos por WhatsApp al 6919-7559 o por DM y te decimos cuál te conviene\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "story",
+      "archivo": "02-story-precios.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-17/02-story-precios.png",
+      "caption": "Story. En el recuadro punteado va el sticker de link con https://wa.me/50769197559 (texto del sticker: \"Escríbenos por WhatsApp\")."
+    }
+  ]
+}

@@ -19,9 +19,9 @@ mkdir -p "$SALIDA"
 mkdir "$SALIDA/.hacer_reels.lock" 2>/dev/null || { echo "Ya hay otra corrida (si no, borra $SALIDA/.hacer_reels.lock)" >&2; exit 1; }
 CANDADO="$SALIDA/.hacer_reels.lock"
 if [ -z "${TRABAJO:-}" ]; then PROPIO=$(mktemp -d -t reels-sitioya); TRABAJO="$PROPIO"; fi
-VIDEOS=("$@"); [ ${#VIDEOS[@]} -eq 0 ] && VIDEOS=(antes-despues como-funciona tu-negocio-en-internet planes)
+VIDEOS=("$@"); [ ${#VIDEOS[@]} -eq 0 ] && VIDEOS=(antes-despues como-funciona tu-negocio-en-internet planes pagina-vieja)
 for v in "${VIDEOS[@]}"; do
-  case "$v" in antes-despues|como-funciona|tu-negocio-en-internet|planes) ;; *) echo "Video desconocido: $v" >&2; exit 1;; esac
+  case "$v" in antes-despues|como-funciona|tu-negocio-en-internet|planes|pagina-vieja) ;; *) echo "Video desconocido: $v" >&2; exit 1;; esac
 done
 uv run --quiet --with edge-tts python3 voz.py "$TRABAJO" "${VIDEOS[@]}"
 for v in "${VIDEOS[@]}"; do

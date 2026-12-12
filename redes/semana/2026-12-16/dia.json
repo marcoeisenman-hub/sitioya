@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-16",
+  "titulo": "Miércoles 16 de diciembre",
+  "plan": "Post ejemplo de la semana (veterinaria) + story con link",
+  "link": "https://sitioya.vercel.app/redes/semana/2026-12-16/",
+  "piezas": [
+    {
+      "tipo": "post",
+      "archivo": "01-post-ejemplo-veterinaria.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-16/01-post-ejemplo-veterinaria.png",
+      "caption": "Ejemplo de la semana: Veterinaria. Así podría quedar la página de tu negocio: servicios con precio, citas por WhatsApp, tu horario y las preguntas de siempre ya respondidas. Mírala en vivo en sitioya.vercel.app/redes/ejemplo-veterinaria (negocio y precios de ejemplo). ¿Quieres la tuya? Escríbenos por WhatsApp al 6919-7559\n\n#Panamá #EmprendedoresPanamá #NegociosPanamá #PáginaWeb #SitioYa"
+    },
+    {
+      "tipo": "story",
+      "archivo": "02-story-link-veterinaria.png",
+      "url": "https://sitioya.vercel.app/redes/semana/2026-12-16/02-story-link-veterinaria.png",
+      "caption": "Story. En el recuadro punteado de la izquierda va el sticker de link con https://sitioya.vercel.app/redes/ejemplo-veterinaria/ (texto del sticker: \"Mírala en vivo\"). En el recuadro de abajo va el sticker de mención @sitioya.pty."
+    }
+  ]
+}
