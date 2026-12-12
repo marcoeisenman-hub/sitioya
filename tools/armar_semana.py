@@ -95,14 +95,14 @@ SEMANA_2 = [
      'Reel antes/después "¿Tu página se ve así?" + post (comparte el reel también en tu story)', [
         ('reel', f'{V}/pagina-vieja.mp4', '01-reel-antes-despues-pagina.mp4',
          '¿Tu página se ve así en el celular? Letra chiquita, sin precios y sin forma de reservar. Hecha a la '
-         'medida, tus clientes ven tus servicios con precio y te escriben directo por WhatsApp para reservar. ¿La '
-         'tuya necesita un cambio? Escríbenos por WhatsApp al 6919-7559 (negocio de ejemplo)\n\n' + HT),
+         'medida (aquí, una barbería de ejemplo), tus clientes ven tus servicios con precio y te escriben directo '
+         'por WhatsApp para reservar. ¿La tuya necesita un cambio? Escríbenos por WhatsApp al 6919-7559\n\n' + HT),
         ('portada', f'{V}/pagina-vieja.jpg', '02-portada-reel-antes-despues-pagina.jpg',
          'Portada del reel antes/después (se elige al subir el reel).'),
         ('post', f'{P}/14-antes-y-despues-pagina.png', '03-post-antes-y-despues-pagina.png',
-         'Antes y después: la misma barbería con una página vieja y con una página hecha a la medida. Se ve bien '
-         'en el celular, los precios están a la vista y se reserva por WhatsApp en un toque. Escríbenos por '
-         'WhatsApp al 6919-7559 y te decimos cómo quedaría la tuya (negocio de ejemplo)\n\n' + HT),
+         'Antes y después: la misma barbería de ejemplo con una página vieja y con una página hecha a la medida. '
+         'Se ve bien en el celular, los precios están a la vista y se reserva por WhatsApp en un toque. Escríbenos '
+         'por WhatsApp al 6919-7559 y te decimos cómo quedaría la tuya\n\n' + HT),
     ]),
     ('2026-12-16', 'Miércoles 16 de diciembre', 'Post ejemplo de la semana (veterinaria) + story con link', [
         ('post', f'{VT}/veterinaria-post.png', '01-post-ejemplo-veterinaria.png',
