@@ -184,6 +184,10 @@ def main():
     programados = []
     for fecha, titulo, plan, piezas in DIAS:
         carpeta = os.path.join(SALIDA, fecha)
+        # antes de borrar el día, confirmar que están todas sus piezas (si falta una, el día viejo queda como estaba)
+        faltan = [origen for _, origen, _, _ in piezas if not os.path.isfile(os.path.join(RAIZ, origen))]
+        if faltan:
+            raise SystemExit(f'{fecha}: faltan piezas, no se tocó la carpeta: {", ".join(faltan)}')
         if os.path.isdir(carpeta):
             shutil.rmtree(carpeta)
         os.makedirs(carpeta)
